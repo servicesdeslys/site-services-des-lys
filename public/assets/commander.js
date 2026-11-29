@@ -288,7 +288,7 @@
     if (n === 3) {
       g += groupe("Vaisselle", pills("vaisselle", ["Jetable écoresponsable", "Vaisselle en location", "Fournie par mes soins"]), true);
       g += groupe("Personnel", pills("personnel", ["Sans personnel", "Service du buffet", "Service et débarrassage"]), true);
-      g += groupe("Extras avec nos partenaires", pills("extras", ["Vins et boissons", "Fleurs", "Location de salle", "Décoration"], true), true);
+      g += groupe("Extras avec nos partenaires", pills("extras", ["Vins et boissons", "Fleurs", "Décoration"], true), true);
       g += champ("message", "Autre chose à nous dire", "textarea", "", true);
     }
     if (n === 4) {
