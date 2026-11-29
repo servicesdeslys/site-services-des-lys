@@ -1,0 +1,1185 @@
+{
+ "version": "exemple-2026-11-29",
+ "exemple": true,
+ "devise": "EUR",
+ "rubriques": [
+  {
+   "id": "cocktail",
+   "nom": "Cocktail"
+  },
+  {
+   "id": "entrees",
+   "nom": "Entrées"
+  },
+  {
+   "id": "buffet-froid",
+   "nom": "Buffet froid"
+  },
+  {
+   "id": "plats-chauds",
+   "nom": "Plats chauds"
+  },
+  {
+   "id": "accompagnements",
+   "nom": "Accompagnements"
+  },
+  {
+   "id": "fromages-desserts",
+   "nom": "Fromages et desserts"
+  },
+  {
+   "id": "formules",
+   "nom": "Formules"
+  }
+ ],
+ "plats": [
+  {
+   "id": "menu-creole",
+   "rubrique": "formules",
+   "nom": "Menu créole",
+   "description": "Accras et boudin créole, entrée, plat, gâteau de patate douce.",
+   "unite": "convive",
+   "minimum": 10,
+   "prixHT": 18.1818,
+   "tva": 10,
+   "liaison": [
+    "chaude"
+   ],
+   "variantes": [
+    {
+     "id": "entree",
+     "nom": "Entrée",
+     "options": [
+      {
+       "id": "achard",
+       "nom": "Achard de légumes",
+       "supplementHT": 0
+      },
+      {
+       "id": "tahitienne",
+       "nom": "Salade tahitienne",
+       "supplementHT": 0
+      }
+     ]
+    },
+    {
+     "id": "plat",
+     "nom": "Plat",
+     "options": [
+      {
+       "id": "carri",
+       "nom": "Carri poulet",
+       "supplementHT": 0
+      },
+      {
+       "id": "colombo",
+       "nom": "Colombo de poulet",
+       "supplementHT": 0
+      },
+      {
+       "id": "rougail",
+       "nom": "Rougail saucisse",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buffet-elegance",
+   "rubrique": "formules",
+   "nom": "Buffet Élégance",
+   "description": "Buffet composé parmi notre sélection.",
+   "unite": "convive",
+   "minimum": 10,
+   "prixHT": 15.4545,
+   "tva": 10,
+   "liaison": [
+    "froide",
+    "chaude"
+   ],
+   "variantes": [
+    {
+     "id": "format",
+     "nom": "Format",
+     "options": [
+      {
+       "id": "m",
+       "nom": "M",
+       "detail": "2 amuse-bouches, 2 charcuteries, 1 crudité, 1 salade, 2 pièces froides",
+       "supplementHT": 0
+      },
+      {
+       "id": "l",
+       "nom": "L",
+       "detail": "4 amuse-bouches, 4 charcuteries, 2 crudités, 2 salades, 4 pièces froides, fromages, dessert",
+       "supplementHT": 11.3637
+      }
+     ]
+    },
+    {
+     "id": "chaud",
+     "nom": "Pièces froides",
+     "options": [
+      {
+       "id": "froid",
+       "nom": "Pièces froides",
+       "supplementHT": 0
+      },
+      {
+       "id": "chaud",
+       "nom": "Plat chaud à la place",
+       "supplementHT": 4.5455
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plateau-repas",
+   "rubrique": "formules",
+   "nom": "Plateau-repas",
+   "description": "Plateau individuel, livré prêt à ouvrir.",
+   "unite": "plateau",
+   "minimum": 10,
+   "prixHT": 12.2727,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": [
+    {
+     "id": "format",
+     "nom": "Formule",
+     "options": [
+      {
+       "id": "express",
+       "nom": "Express",
+       "detail": "plat et dessert",
+       "supplementHT": 0
+      },
+      {
+       "id": "essentiel",
+       "nom": "Essentiel",
+       "detail": "entrée, plat et dessert",
+       "supplementHT": 1.8182
+      },
+      {
+       "id": "confort",
+       "nom": "Confort",
+       "detail": "entrée, plat, fromage, dessert et eau",
+       "supplementHT": 4.5455
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "apero",
+   "rubrique": "cocktail",
+   "nom": "Planche apéro",
+   "description": "Charcuteries, fromages et amuse-bouches.",
+   "unite": "planche",
+   "prixHT": 17.7273,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": [
+    {
+     "id": "taille",
+     "nom": "Taille",
+     "options": [
+      {
+       "id": "s",
+       "nom": "S",
+       "detail": "4 à 6 personnes",
+       "supplementHT": 0
+      },
+      {
+       "id": "m",
+       "nom": "M",
+       "detail": "8 à 10 personnes",
+       "supplementHT": 13.6363
+      },
+      {
+       "id": "l",
+       "nom": "L",
+       "detail": "12 à 15 personnes",
+       "supplementHT": 27.2727
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "amuse-bouches",
+   "rubrique": "cocktail",
+   "nom": "Amuse-bouches",
+   "description": "Choisissez vos pièces, prix à la pièce.",
+   "unite": "piece",
+   "prixHT": 1.3636,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": [
+    {
+     "id": "pieces",
+     "nom": "Pièces",
+     "multiple": true,
+     "options": [
+      {
+       "id": "canape-foie-gras",
+       "nom": "Canapé foie gras",
+       "supplementHT": 0
+      },
+      {
+       "id": "navette-magret-et-chevre",
+       "nom": "Navette magret et chèvre",
+       "supplementHT": 0
+      },
+      {
+       "id": "navette-saumon",
+       "nom": "Navette saumon",
+       "supplementHT": 0
+      },
+      {
+       "id": "canape-saumon-beurre",
+       "nom": "Canapé saumon beurre",
+       "supplementHT": 0
+      },
+      {
+       "id": "canape-ufs-de-lump",
+       "nom": "Canapé œufs de lump",
+       "supplementHT": 0
+      },
+      {
+       "id": "accras",
+       "nom": "Accras",
+       "supplementHT": 0
+      },
+      {
+       "id": "boudin-creole",
+       "nom": "Boudin créole",
+       "supplementHT": 0
+      },
+      {
+       "id": "mix-brochettes",
+       "nom": "Mix brochettes",
+       "supplementHT": 0
+      },
+      {
+       "id": "mix-wraps",
+       "nom": "Mix wraps",
+       "supplementHT": 0
+      },
+      {
+       "id": "canape-asperge",
+       "nom": "Canapé asperge",
+       "supplementHT": 0
+      },
+      {
+       "id": "canape-houmous",
+       "nom": "Canapé houmous",
+       "supplementHT": 0
+      },
+      {
+       "id": "navette-chorizo",
+       "nom": "Navette chorizo",
+       "supplementHT": 0
+      },
+      {
+       "id": "navette-jambon",
+       "nom": "Navette jambon",
+       "supplementHT": 0
+      },
+      {
+       "id": "canape-jambon-beurre",
+       "nom": "Canapé jambon beurre",
+       "supplementHT": 0
+      },
+      {
+       "id": "mini-quiche-aux-poireaux",
+       "nom": "Mini quiche aux poireaux",
+       "supplementHT": 0
+      },
+      {
+       "id": "mini-quiche-lorraine",
+       "nom": "Mini quiche lorraine",
+       "supplementHT": 0
+      },
+      {
+       "id": "mini-feuillete",
+       "nom": "Mini feuilleté",
+       "supplementHT": 0
+      },
+      {
+       "id": "mini-pizza",
+       "nom": "Mini pizza",
+       "supplementHT": 0
+      },
+      {
+       "id": "hot-dog",
+       "nom": "Hot dog",
+       "supplementHT": 0
+      },
+      {
+       "id": "saucisse-cocktail",
+       "nom": "Saucisse cocktail",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "verrines",
+   "rubrique": "cocktail",
+   "nom": "Verrines",
+   "description": "Choisissez vos pièces, prix à la pièce.",
+   "unite": "piece",
+   "prixHT": 1.8182,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": [
+    {
+     "id": "pieces",
+     "nom": "Pièces",
+     "multiple": true,
+     "options": [
+      {
+       "id": "crabe-avocat",
+       "nom": "Crabe avocat",
+       "supplementHT": 0
+      },
+      {
+       "id": "concombre-et-saumon-fume",
+       "nom": "Concombre et saumon fumé",
+       "supplementHT": 0
+      },
+      {
+       "id": "artichaut-et-jambon-cru",
+       "nom": "Artichaut et jambon cru",
+       "supplementHT": 0
+      },
+      {
+       "id": "cocktail-des-iles",
+       "nom": "Cocktail des îles",
+       "supplementHT": 0
+      },
+      {
+       "id": "melon-exotique",
+       "nom": "Melon exotique",
+       "supplementHT": 0
+      },
+      {
+       "id": "concombre-et-ufs-de-lump",
+       "nom": "Concombre et œufs de lump",
+       "supplementHT": 0
+      },
+      {
+       "id": "betterave-chantilly",
+       "nom": "Betterave chantilly",
+       "supplementHT": 0
+      },
+      {
+       "id": "champignon-a-la-creme",
+       "nom": "Champignon à la crème",
+       "supplementHT": 0
+      },
+      {
+       "id": "lentille-au-lard",
+       "nom": "Lentille au lard",
+       "supplementHT": 0
+      },
+      {
+       "id": "thon-concombre",
+       "nom": "Thon concombre",
+       "supplementHT": 0
+      },
+      {
+       "id": "uf-mimosa",
+       "nom": "Œuf mimosa",
+       "supplementHT": 0
+      },
+      {
+       "id": "chou",
+       "nom": "Chou",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crudites",
+   "rubrique": "entrees",
+   "nom": "Crudités",
+   "description": "Les 200 g.",
+   "unite": "convive",
+   "prixHT": 1.8182,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": [
+    {
+     "id": "choix",
+     "nom": "Au choix",
+     "options": [
+      {
+       "id": "achard-de-legumes",
+       "nom": "Achard de légumes",
+       "supplementHT": 0
+      },
+      {
+       "id": "coleslaw",
+       "nom": "Coleslaw",
+       "supplementHT": 0
+      },
+      {
+       "id": "celeri-remoulade",
+       "nom": "Céleri rémoulade",
+       "supplementHT": 0
+      },
+      {
+       "id": "salade-de-tomates",
+       "nom": "Salade de tomates",
+       "supplementHT": 0
+      },
+      {
+       "id": "concombre",
+       "nom": "Concombre",
+       "supplementHT": 0
+      },
+      {
+       "id": "carottes-rapees",
+       "nom": "Carottes râpées",
+       "supplementHT": 0
+      },
+      {
+       "id": "betteraves",
+       "nom": "Betteraves",
+       "supplementHT": 0
+      },
+      {
+       "id": "choux-blancs",
+       "nom": "Choux blancs",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "salades-composees",
+   "rubrique": "entrees",
+   "nom": "Salades composées",
+   "description": "Les 250 g.",
+   "unite": "convive",
+   "prixHT": 2.7273,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": [
+    {
+     "id": "choix",
+     "nom": "Au choix",
+     "options": [
+      {
+       "id": "salade-oceane",
+       "nom": "Salade océane",
+       "supplementHT": 0
+      },
+      {
+       "id": "salade-tahitienne",
+       "nom": "Salade tahitienne",
+       "supplementHT": 0
+      },
+      {
+       "id": "pommes-de-terre-et-harengs",
+       "nom": "Pommes de terre et harengs",
+       "supplementHT": 0
+      },
+      {
+       "id": "lentilles-et-lardons-a-la-creme",
+       "nom": "Lentilles et lardons à la crème",
+       "supplementHT": 0
+      },
+      {
+       "id": "salade-piemontaise",
+       "nom": "Salade piémontaise",
+       "supplementHT": 0
+      },
+      {
+       "id": "salade-mexicaine",
+       "nom": "Salade mexicaine",
+       "supplementHT": 0
+      },
+      {
+       "id": "taboule",
+       "nom": "Taboulé",
+       "supplementHT": 0
+      },
+      {
+       "id": "salade-de-riz",
+       "nom": "Salade de riz",
+       "supplementHT": 0
+      },
+      {
+       "id": "salade-de-pates",
+       "nom": "Salade de pâtes",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "charcuterie",
+   "rubrique": "entrees",
+   "nom": "Charcuterie",
+   "description": "Par personne.",
+   "unite": "convive",
+   "prixHT": 2.7273,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": [
+    {
+     "id": "choix",
+     "nom": "Au choix",
+     "options": [
+      {
+       "id": "jambon-sec",
+       "nom": "Jambon sec",
+       "supplementHT": 0
+      },
+      {
+       "id": "coppa",
+       "nom": "Coppa",
+       "supplementHT": 0
+      },
+      {
+       "id": "morteau",
+       "nom": "Morteau",
+       "supplementHT": 0
+      },
+      {
+       "id": "rosette",
+       "nom": "Rosette",
+       "supplementHT": 0
+      },
+      {
+       "id": "chorizo",
+       "nom": "Chorizo",
+       "supplementHT": 0
+      },
+      {
+       "id": "terrine",
+       "nom": "Terrine",
+       "supplementHT": 0
+      },
+      {
+       "id": "rillette",
+       "nom": "Rillette",
+       "supplementHT": 0
+      },
+      {
+       "id": "andouille",
+       "nom": "Andouille",
+       "supplementHT": 0
+      },
+      {
+       "id": "fromage-de-tete",
+       "nom": "Fromage de tête",
+       "supplementHT": 0
+      },
+      {
+       "id": "boudin",
+       "nom": "Boudin",
+       "supplementHT": 0
+      },
+      {
+       "id": "saucisse-seche",
+       "nom": "Saucisse sèche",
+       "supplementHT": 0
+      },
+      {
+       "id": "jambon-blanc",
+       "nom": "Jambon blanc",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "magret-de-canard",
+   "rubrique": "buffet-froid",
+   "nom": "Magret de canard",
+   "description": "150 g par personne.",
+   "unite": "convive",
+   "prixHT": 8.1818,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "saumon-en-bellevue",
+   "rubrique": "buffet-froid",
+   "nom": "Saumon en bellevue",
+   "description": "150 g par personne.",
+   "unite": "convive",
+   "prixHT": 8.1818,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "saumon-fume",
+   "rubrique": "buffet-froid",
+   "nom": "Saumon fumé",
+   "description": "150 g par personne.",
+   "unite": "convive",
+   "prixHT": 8.1818,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "rosbif",
+   "rubrique": "buffet-froid",
+   "nom": "Rosbif",
+   "description": "150 g par personne.",
+   "unite": "convive",
+   "prixHT": 8.1818,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "gigot-d-agneau",
+   "rubrique": "buffet-froid",
+   "nom": "Gigot d'agneau",
+   "description": "150 g par personne.",
+   "unite": "convive",
+   "prixHT": 7.2727,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "filet-mignon",
+   "rubrique": "buffet-froid",
+   "nom": "Filet mignon",
+   "description": "150 g par personne.",
+   "unite": "convive",
+   "prixHT": 7.2727,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "blanc-de-poulet-roti",
+   "rubrique": "buffet-froid",
+   "nom": "Blanc de poulet rôti",
+   "description": "150 g par personne.",
+   "unite": "convive",
+   "prixHT": 7.2727,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "terrine-de-poisson",
+   "rubrique": "buffet-froid",
+   "nom": "Terrine de poisson",
+   "description": "150 g par personne.",
+   "unite": "convive",
+   "prixHT": 5.4545,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "roti-de-porc",
+   "rubrique": "buffet-froid",
+   "nom": "Rôti de porc",
+   "description": "150 g par personne.",
+   "unite": "convive",
+   "prixHT": 5.4545,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "choucroute-garnie",
+   "rubrique": "plats-chauds",
+   "nom": "Choucroute garnie",
+   "description": "Knacks, saucisses fumées, palette et poitrine de porc.",
+   "unite": "convive",
+   "prixHT": 11.3636,
+   "tva": 10,
+   "liaison": [
+    "chaude"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "navarin-d-agneau",
+   "rubrique": "plats-chauds",
+   "nom": "Navarin d'agneau",
+   "description": "",
+   "unite": "convive",
+   "prixHT": 10.9091,
+   "tva": 10,
+   "liaison": [
+    "chaude"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "blanquette-de-veau",
+   "rubrique": "plats-chauds",
+   "nom": "Blanquette de veau",
+   "description": "",
+   "unite": "convive",
+   "prixHT": 10.9091,
+   "tva": 10,
+   "liaison": [
+    "chaude"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "langue-de-buf-sauce-piquante",
+   "rubrique": "plats-chauds",
+   "nom": "Langue de bœuf sauce piquante",
+   "description": "",
+   "unite": "convive",
+   "prixHT": 10.9091,
+   "tva": 10,
+   "liaison": [
+    "chaude"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "rougail-saucisse",
+   "rubrique": "plats-chauds",
+   "nom": "Rougail saucisse",
+   "description": "Riz et haricots rouges.",
+   "unite": "convive",
+   "prixHT": 10.9091,
+   "tva": 10,
+   "liaison": [
+    "chaude"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "buf-bourguignon",
+   "rubrique": "plats-chauds",
+   "nom": "Bœuf bourguignon",
+   "description": "",
+   "unite": "convive",
+   "prixHT": 10.0,
+   "tva": 10,
+   "liaison": [
+    "chaude"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "carri-poulet",
+   "rubrique": "plats-chauds",
+   "nom": "Carri poulet",
+   "description": "",
+   "unite": "convive",
+   "prixHT": 10.0,
+   "tva": 10,
+   "liaison": [
+    "chaude"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "colombo-de-poulet",
+   "rubrique": "plats-chauds",
+   "nom": "Colombo de poulet",
+   "description": "",
+   "unite": "convive",
+   "prixHT": 10.0,
+   "tva": 10,
+   "liaison": [
+    "chaude"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "chili-con-carne",
+   "rubrique": "plats-chauds",
+   "nom": "Chili con carne",
+   "description": "",
+   "unite": "convive",
+   "prixHT": 9.0909,
+   "tva": 10,
+   "liaison": [
+    "chaude"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "lasagne",
+   "rubrique": "plats-chauds",
+   "nom": "Lasagne",
+   "description": "400 g.",
+   "unite": "convive",
+   "prixHT": 9.0909,
+   "tva": 10,
+   "liaison": [
+    "chaude"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "tartiflette",
+   "rubrique": "plats-chauds",
+   "nom": "Tartiflette",
+   "description": "400 g.",
+   "unite": "convive",
+   "prixHT": 8.1818,
+   "tva": 10,
+   "liaison": [
+    "chaude"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "hachis-parmentier",
+   "rubrique": "plats-chauds",
+   "nom": "Hachis parmentier",
+   "description": "400 g.",
+   "unite": "convive",
+   "prixHT": 8.1818,
+   "tva": 10,
+   "liaison": [
+    "chaude"
+   ],
+   "variantes": []
+  },
+  {
+   "id": "garniture",
+   "rubrique": "accompagnements",
+   "nom": "Garniture",
+   "description": "150 g par personne.",
+   "unite": "convive",
+   "prixHT": 1.8182,
+   "tva": 10,
+   "liaison": [
+    "chaude"
+   ],
+   "variantes": [
+    {
+     "id": "choix",
+     "nom": "Au choix",
+     "options": [
+      {
+       "id": "gratin-chouchou",
+       "nom": "Gratin chouchou",
+       "supplementHT": 0
+      },
+      {
+       "id": "gratin-dauphinois",
+       "nom": "Gratin dauphinois",
+       "supplementHT": 0
+      },
+      {
+       "id": "pommes-de-terre-grenaille",
+       "nom": "Pommes de terre grenaille",
+       "supplementHT": 0
+      },
+      {
+       "id": "puree",
+       "nom": "Purée",
+       "supplementHT": 0
+      },
+      {
+       "id": "pommes-de-terre",
+       "nom": "Pommes de terre",
+       "supplementHT": 0
+      },
+      {
+       "id": "riz",
+       "nom": "Riz",
+       "supplementHT": 0
+      },
+      {
+       "id": "pates",
+       "nom": "Pâtes",
+       "supplementHT": 0
+      },
+      {
+       "id": "salade-verte-60-g",
+       "nom": "Salade verte (60 g)",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fromages",
+   "rubrique": "fromages-desserts",
+   "nom": "Plateau de fromages",
+   "description": "60 g par personne.",
+   "unite": "convive",
+   "prixHT": 2.0,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": [
+    {
+     "id": "choix",
+     "nom": "Fromages",
+     "multiple": true,
+     "options": [
+      {
+       "id": "brillat-savarin",
+       "nom": "Brillat-savarin",
+       "supplementHT": 0
+      },
+      {
+       "id": "epoisses",
+       "nom": "Époisses",
+       "supplementHT": 0
+      },
+      {
+       "id": "comte",
+       "nom": "Comté",
+       "supplementHT": 0
+      },
+      {
+       "id": "langres",
+       "nom": "Langres",
+       "supplementHT": 0
+      },
+      {
+       "id": "chaource",
+       "nom": "Chaource",
+       "supplementHT": 0
+      },
+      {
+       "id": "munster",
+       "nom": "Munster",
+       "supplementHT": 0
+      },
+      {
+       "id": "morbier",
+       "nom": "Morbier",
+       "supplementHT": 0
+      },
+      {
+       "id": "chevre",
+       "nom": "Chèvre",
+       "supplementHT": 0
+      },
+      {
+       "id": "tomme-de-savoie",
+       "nom": "Tomme de Savoie",
+       "supplementHT": 0
+      },
+      {
+       "id": "brie",
+       "nom": "Brie",
+       "supplementHT": 0
+      },
+      {
+       "id": "rondele",
+       "nom": "Rondelé",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dessert",
+   "rubrique": "fromages-desserts",
+   "nom": "Dessert",
+   "description": "Par personne.",
+   "unite": "convive",
+   "prixHT": 2.7273,
+   "tva": 10,
+   "liaison": [
+    "froide"
+   ],
+   "variantes": [
+    {
+     "id": "choix",
+     "nom": "Au choix",
+     "options": [
+      {
+       "id": "creme-brulee",
+       "nom": "Crème brûlée",
+       "supplementHT": 0
+      },
+      {
+       "id": "panna-cotta-a-la-mangue",
+       "nom": "Panna cotta à la mangue en verrine",
+       "supplementHT": 0.4545
+      },
+      {
+       "id": "panna-cotta-aux-fruits-rouges",
+       "nom": "Panna cotta aux fruits rouges en verrine",
+       "supplementHT": 0.4545
+      },
+      {
+       "id": "gateau-de-patate-douce",
+       "nom": "Gâteau de patate douce",
+       "supplementHT": 0
+      },
+      {
+       "id": "mousse-au-chocolat",
+       "nom": "Mousse au chocolat en verrine",
+       "supplementHT": 0.4545
+      },
+      {
+       "id": "ile-flottante",
+       "nom": "Île flottante",
+       "supplementHT": 0
+      },
+      {
+       "id": "tarte-aux-pommes",
+       "nom": "Tarte aux pommes",
+       "supplementHT": 0
+      },
+      {
+       "id": "tarte-au-flan",
+       "nom": "Tarte au flan",
+       "supplementHT": 0
+      },
+      {
+       "id": "creme-caramel",
+       "nom": "Crème caramel",
+       "supplementHT": 0
+      },
+      {
+       "id": "creme-renversee",
+       "nom": "Crème renversée",
+       "supplementHT": 0
+      },
+      {
+       "id": "salade-de-fruits",
+       "nom": "Salade de fruits",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "menus": [
+  {
+   "id": "creole",
+   "nom": "Le menu créole",
+   "description": "Accras et boudin, achard, carri poulet, gâteau de patate douce.",
+   "occasions": [
+    "entreprise",
+    "mariage",
+    "anniversaire",
+    "association",
+    "autre"
+   ],
+   "lignes": [
+    {
+     "plat": "menu-creole",
+     "choix": {
+      "entree": "achard",
+      "plat": "carri"
+     }
+    }
+   ]
+  },
+  {
+   "id": "elegance-m",
+   "nom": "Le buffet Élégance M",
+   "description": "Amuse-bouches, charcuteries, crudité, salade et pièces froides.",
+   "occasions": [
+    "entreprise",
+    "association",
+    "autre"
+   ],
+   "lignes": [
+    {
+     "plat": "buffet-elegance",
+     "choix": {
+      "format": "m",
+      "chaud": "froid"
+     }
+    }
+   ]
+  },
+  {
+   "id": "elegance-l",
+   "nom": "Le buffet Élégance L",
+   "description": "La version généreuse, avec fromages et dessert.",
+   "occasions": [
+    "mariage",
+    "anniversaire",
+    "entreprise",
+    "autre"
+   ],
+   "lignes": [
+    {
+     "plat": "buffet-elegance",
+     "choix": {
+      "format": "l",
+      "chaud": "froid"
+     }
+    }
+   ]
+  },
+  {
+   "id": "plateaux",
+   "nom": "Les plateaux-repas Essentiel",
+   "description": "Entrée, plat et dessert, un plateau par convive.",
+   "occasions": [
+    "entreprise"
+   ],
+   "lignes": [
+    {
+     "plat": "plateau-repas",
+     "choix": {
+      "format": "essentiel"
+     }
+    }
+   ]
+  }
+ ]
+}

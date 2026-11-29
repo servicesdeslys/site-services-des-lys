@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composer mon buffet · Services des Lys, traiteur à Saint-Dizier</title>
+<meta name="description" content="Composez votre buffet en ligne ou laissez-vous guider : plats créoles et français, estimation HT et TTC en direct, demande de devis en quelques minutes.">
+<link rel="canonical" href="https://www.servicesdeslys.fr/commander/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Services des Lys">
+<meta property="og:title" content="Composer mon buffet · Services des Lys">
+<meta property="og:description" content="Choisissez vos plats, voyez l'estimation en direct et envoyez votre demande de devis.">
+<meta property="og:url" content="https://www.servicesdeslys.fr/commander/">
+<meta property="og:image" content="https://www.servicesdeslys.fr/assets/img/og-services-des-lys.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E3A40">
+<link rel="icon" href="../assets/img/monogramme-or.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/commander.css">
+</head>
+<body>
+
+<form name="commande" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="commande">
+  <input name="bot-field">
+  <input name="parcours"><input name="type_client"><input name="societe"><input name="nom"><input name="telephone"><input name="email"><input name="preference_contact">
+  <input name="occasion"><input name="date"><input name="heure"><input name="duree"><input name="convives"><input name="ville">
+  <input name="total_ht"><input name="total_ttc">
+  <textarea name="resume"></textarea><textarea name="details"></textarea>
+</form>
+
+<header class="haut">
+  <a class="retour-site" href="../">&larr; Services des Lys</a>
+  <button type="button" class="changer" id="changer" hidden>Changer de mode</button>
+</header>
+
+<main id="app" aria-live="polite">
+  <section class="ecran entree on" id="v-entree">
+    <div class="entree-in">
+      <p class="sur">Votre buffet, votre réception</p>
+      <h1 class="q">Comment voulez-vous faire&nbsp;?</h1>
+      <div class="deux">
+        <button type="button" class="grand" data-aller="composer"><b>Je compose mon menu</b><span>Je choisis mes plats sur la carte et mon panier se remplit.</span></button>
+        <button type="button" class="grand" data-aller="aide"><b>J'ai besoin d'aide</b><span>Je réponds à quelques questions et vous me proposez deux menus.</span></button>
+      </div>
+      <p class="tel-entree">Plus simple au téléphone ? <a href="tel:+33683557740">06 83 55 77 40</a></p>
+    </div>
+  </section>
+
+  <section class="ecran aide" id="v-aide" data-c="0">
+    <div class="phrase" id="phrase"></div>
+    <div class="scene" id="scene"></div>
+    <div class="nav-aide"><button type="button" class="ret" id="a-ret">Retour</button><button type="button" class="suiv" id="a-suiv"><span>Continuer</span></button></div>
+  </section>
+
+  <section class="ecran composer" id="v-composer">
+    <div class="cadre">
+      <div class="gauche">
+        <div id="etapes" class="etapes" aria-label="Étapes"></div>
+        <div id="pane"></div>
+      </div>
+      <aside class="ticket" id="ticket" aria-label="Votre estimation"></aside>
+    </div>
+    <div class="barre-mobile" id="barre-mobile"></div>
+  </section>
+</main>
+
+<noscript><p style="padding:2rem;font-family:sans-serif">Le configurateur a besoin de JavaScript. Vous pouvez nous appeler au 06 83 55 77 40.</p></noscript>
+<script src="../assets/config.js"></script>
+<script src="../assets/commander.js"></script>
+</body>
+</html>
