@@ -9,4 +9,4 @@ Site vitrine et configurateur de buffet de Services des Lys, traiteur à Saint-D
 - `docs/contrat-api-erp.md` : format des échanges avec l'ERP
 - `docs/mise-en-ligne.md` : liaison Netlify et domaine OVH
 
-Formulaire Netlify : `commande` (configurateur).
+Formulaire Netlify : `devis` (copie de chaque demande du configurateur, après réponse 200 de l ERP).

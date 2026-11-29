@@ -1,7 +1,7 @@
 // Réglages du configurateur de buffet.
-// ERP_URL : adresse de l'ERP (sans barre finale), par exemple "https://erp-sdl.netlify.app".
-// Tant qu'elle est vide, la page lit assets/carte-exemple.json (carte 2026) et n'envoie
-// la demande que par Netlify Forms.
+// ERP_URL : adresse de l'ERP, sans barre finale. Le site appelle ERP_URL/api/public/carte
+// et ERP_URL/api/public/demande. Tant qu'elle est vide, la page lit assets/carte-exemple.json
+// et l'envoi est seulement simulé.
 window.SDL_CONFIG = {
   ERP_URL: "",
   CARTE_SECOURS: "../assets/carte-exemple.json",
