@@ -7,7 +7,7 @@
 3. Choisir **GitHub**, autoriser l'application Netlify sur le seul dépôt `servicesdeslys/site-services-des-lys`.
 4. Réglages proposés : branche `main`, commande de build vide, dossier publié `public` (déjà indiqué par `netlify.toml`).
 5. **Deploy**. Chaque envoi sur `main` publie le site, chaque demande de fusion donne une adresse de prévisualisation.
-6. **Forms** : vérifier que les formulaires `devis` et `commande` apparaissent après le premier déploiement, et que la notification e-mail vers servicesdeslys@gmail.com est active pour les deux.
+6. **Forms** : vérifier que le formulaire `commande` apparaît après le premier déploiement et activer sa notification e-mail vers servicesdeslys@gmail.com.
 
 ## 2. Déclarer le domaine dans Netlify
 
