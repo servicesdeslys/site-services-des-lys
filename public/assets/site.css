@@ -219,3 +219,5 @@ footer .legal a{color:var(--petrole-doux)}
 .entete-carte h1{font-size:clamp(34px,6vw,48px);margin-top:1rem}
 .entete-carte p{color:var(--petrole-doux);max-width:36rem;margin:.6rem auto 0}
 .barre nav a[aria-current=page]{border-bottom-color:var(--or)}
+
+.devis-bloc .bouton-or{background:var(--or);color:var(--petrole);min-height:52px;padding:0 2rem}

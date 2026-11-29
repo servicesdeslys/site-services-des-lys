@@ -181,7 +181,7 @@
     rubs.forEach(function (r) {
       if (S.rubrique !== "tout" && S.rubrique !== r.id) return;
       h += '<h2 class="rub-titre">' + esc(r.nom) + '</h2><div class="cartes">';
-      d.plats.filter(function (p) { return p.rubrique === r.id; }).forEach(function (p) { h += carte(p); });
+      d.plats.filter(function (p) { return p.rubrique === r.id; }).sort(function (a, b) { return (Number(b.prixHT) || 0) - (Number(a.prixHT) || 0); }).forEach(function (p) { h += carte(p); });
       h += "</div>";
     });
     h += '<div class="actions-etape" style="margin-top:22px"><span></span><button type="button" class="btn btn-pet" data-suite="1"' + (S.ordre.length ? "" : " disabled") + ">Continuer : votre réception</button></div>";
