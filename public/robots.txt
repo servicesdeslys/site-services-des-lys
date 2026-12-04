@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.servicesdeslys.fr/sitemap.xml
+Sitemap: https://servicesdeslys.fr/sitemap.xml
