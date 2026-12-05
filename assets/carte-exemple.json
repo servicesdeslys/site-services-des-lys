@@ -1,0 +1,1043 @@
+{
+ "ouvert": true,
+ "publieLe": "exemple",
+ "plats": [
+  {
+   "id": "menu-creole",
+   "nom": "Menu créole",
+   "plat": "menu-creole",
+   "variante": "",
+   "categories": [
+    "Formules"
+   ],
+   "tva": 10,
+   "prixHT": 18.1818,
+   "prixTTC": 20.0,
+   "choix": [
+    {
+     "id": "entree",
+     "nom": "Entrée",
+     "defaut": "Achard de légumes",
+     "options": [
+      {
+       "nom": "Achard de légumes",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Salade tahitienne",
+       "supplementHT": 0
+      }
+     ]
+    },
+    {
+     "id": "plat",
+     "nom": "Plat",
+     "defaut": "Carri poulet",
+     "options": [
+      {
+       "nom": "Carri poulet",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Colombo de poulet",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Rougail saucisse",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buffet-elegance-l",
+   "nom": "Buffet Élégance",
+   "plat": "buffet-elegance",
+   "variante": "L",
+   "categories": [
+    "Formules"
+   ],
+   "tva": 10,
+   "prixHT": 26.8182,
+   "prixTTC": 29.5,
+   "choix": [
+    {
+     "id": "chaud",
+     "nom": "Pièces froides",
+     "defaut": "Pièces froides",
+     "options": [
+      {
+       "nom": "Pièces froides",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Plat chaud à la place",
+       "supplementHT": 4.5455
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buffet-elegance-m",
+   "nom": "Buffet Élégance",
+   "plat": "buffet-elegance",
+   "variante": "M",
+   "categories": [
+    "Formules"
+   ],
+   "tva": 10,
+   "prixHT": 15.4545,
+   "prixTTC": 17.0,
+   "choix": [
+    {
+     "id": "chaud",
+     "nom": "Pièces froides",
+     "defaut": "Pièces froides",
+     "options": [
+      {
+       "nom": "Pièces froides",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Plat chaud à la place",
+       "supplementHT": 4.5455
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plateau-repas-confort",
+   "nom": "Plateau-repas",
+   "plat": "plateau-repas",
+   "variante": "Confort",
+   "categories": [
+    "Formules"
+   ],
+   "tva": 10,
+   "prixHT": 16.8182,
+   "prixTTC": 18.5
+  },
+  {
+   "id": "plateau-repas-essentiel",
+   "nom": "Plateau-repas",
+   "plat": "plateau-repas",
+   "variante": "Essentiel",
+   "categories": [
+    "Formules"
+   ],
+   "tva": 10,
+   "prixHT": 14.0909,
+   "prixTTC": 15.5
+  },
+  {
+   "id": "plateau-repas-express",
+   "nom": "Plateau-repas",
+   "plat": "plateau-repas",
+   "variante": "Express",
+   "categories": [
+    "Formules"
+   ],
+   "tva": 10,
+   "prixHT": 12.2727,
+   "prixTTC": 13.5
+  },
+  {
+   "id": "planche-apero-l",
+   "nom": "Planche apéro",
+   "plat": "planche-apero",
+   "variante": "L · 12 à 15 pers.",
+   "categories": [
+    "Cocktail"
+   ],
+   "tva": 10,
+   "prixHT": 45.0,
+   "prixTTC": 49.5,
+   "plateau": {
+    "pieces": 0,
+    "prixHT": 45.0,
+    "pieceHT": 0,
+    "longueurCm": 0,
+    "largeurCm": 0
+   }
+  },
+  {
+   "id": "planche-apero-m",
+   "nom": "Planche apéro",
+   "plat": "planche-apero",
+   "variante": "M · 8 à 10 pers.",
+   "categories": [
+    "Cocktail"
+   ],
+   "tva": 10,
+   "prixHT": 31.3636,
+   "prixTTC": 34.5,
+   "plateau": {
+    "pieces": 0,
+    "prixHT": 31.3636,
+    "pieceHT": 0,
+    "longueurCm": 0,
+    "largeurCm": 0
+   }
+  },
+  {
+   "id": "planche-apero-s",
+   "nom": "Planche apéro",
+   "plat": "planche-apero",
+   "variante": "S · 4 à 6 pers.",
+   "categories": [
+    "Cocktail"
+   ],
+   "tva": 10,
+   "prixHT": 17.7273,
+   "prixTTC": 19.5,
+   "plateau": {
+    "pieces": 0,
+    "prixHT": 17.7273,
+    "pieceHT": 0,
+    "longueurCm": 0,
+    "largeurCm": 0
+   }
+  },
+  {
+   "id": "plateau-amuse-16",
+   "nom": "Plateau d'amuse-bouches",
+   "plat": "plateau-amuse",
+   "variante": "16 pièces",
+   "categories": [
+    "Cocktail"
+   ],
+   "tva": 10,
+   "prixHT": 18.1818,
+   "prixTTC": 20.0,
+   "plateau": {
+    "pieces": 16,
+    "prixHT": 18.1818,
+    "pieceHT": 1.1364,
+    "longueurCm": 0,
+    "largeurCm": 0
+   }
+  },
+  {
+   "id": "plateau-amuse-12",
+   "nom": "Plateau d'amuse-bouches",
+   "plat": "plateau-amuse",
+   "variante": "12 pièces",
+   "categories": [
+    "Cocktail"
+   ],
+   "tva": 10,
+   "prixHT": 14.5455,
+   "prixTTC": 16.0,
+   "plateau": {
+    "pieces": 12,
+    "prixHT": 14.5455,
+    "pieceHT": 1.2121,
+    "longueurCm": 0,
+    "largeurCm": 0
+   }
+  },
+  {
+   "id": "plateau-amuse-6",
+   "nom": "Plateau d'amuse-bouches",
+   "plat": "plateau-amuse",
+   "variante": "6 pièces",
+   "categories": [
+    "Cocktail"
+   ],
+   "tva": 10,
+   "prixHT": 7.7273,
+   "prixTTC": 8.5,
+   "plateau": {
+    "pieces": 6,
+    "prixHT": 7.7273,
+    "pieceHT": 1.2879,
+    "longueurCm": 0,
+    "largeurCm": 0
+   }
+  },
+  {
+   "id": "amuse-bouches",
+   "nom": "Amuse-bouches à la pièce",
+   "plat": "amuse-bouches",
+   "variante": "",
+   "categories": [
+    "Cocktail"
+   ],
+   "tva": 10,
+   "prixHT": 1.3636,
+   "prixTTC": 1.5,
+   "choix": [
+    {
+     "id": "piece",
+     "nom": "Pièce",
+     "defaut": "Canapé foie gras",
+     "options": [
+      {
+       "nom": "Canapé foie gras",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Navette magret et chèvre",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Navette saumon",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Canapé saumon beurre",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Canapé œufs de lump",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Accras",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Boudin créole",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Mix brochettes",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Mix wraps",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Canapé asperge",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Canapé houmous",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Navette chorizo",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Navette jambon",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Canapé jambon beurre",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Mini quiche aux poireaux",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Mini quiche lorraine",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Mini feuilleté",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Mini pizza",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Hot dog",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Saucisse cocktail",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "verrines",
+   "nom": "Verrines à la pièce",
+   "plat": "verrines",
+   "variante": "",
+   "categories": [
+    "Cocktail"
+   ],
+   "tva": 10,
+   "prixHT": 1.8182,
+   "prixTTC": 2.0,
+   "choix": [
+    {
+     "id": "verrine",
+     "nom": "Verrine",
+     "defaut": "Crabe avocat",
+     "options": [
+      {
+       "nom": "Crabe avocat",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Concombre et saumon fumé",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Artichaut et jambon cru",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Cocktail des îles",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Melon exotique",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Concombre et œufs de lump",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Betterave chantilly",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Champignon à la crème",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Lentille au lard",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Thon concombre",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Œuf mimosa",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Chou",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crudites",
+   "nom": "Crudités",
+   "plat": "crudites",
+   "variante": "",
+   "categories": [
+    "Entrées"
+   ],
+   "tva": 10,
+   "prixHT": 1.8182,
+   "prixTTC": 2.0,
+   "choix": [
+    {
+     "id": "choix",
+     "nom": "Au choix",
+     "defaut": "Achard de légumes",
+     "options": [
+      {
+       "nom": "Achard de légumes",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Coleslaw",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Céleri rémoulade",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Salade de tomates",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Concombre",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Carottes râpées",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Betteraves",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Choux blancs",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "salades-composees",
+   "nom": "Salades composées",
+   "plat": "salades-composees",
+   "variante": "",
+   "categories": [
+    "Entrées"
+   ],
+   "tva": 10,
+   "prixHT": 2.7273,
+   "prixTTC": 3.0,
+   "choix": [
+    {
+     "id": "choix",
+     "nom": "Au choix",
+     "defaut": "Salade océane",
+     "options": [
+      {
+       "nom": "Salade océane",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Salade tahitienne",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Pommes de terre et harengs",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Lentilles et lardons à la crème",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Salade piémontaise",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Salade mexicaine",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Taboulé",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Salade de riz",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Salade de pâtes",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "charcuterie",
+   "nom": "Charcuterie",
+   "plat": "charcuterie",
+   "variante": "",
+   "categories": [
+    "Entrées"
+   ],
+   "tva": 10,
+   "prixHT": 2.7273,
+   "prixTTC": 3.0,
+   "choix": [
+    {
+     "id": "choix",
+     "nom": "Au choix",
+     "defaut": "Jambon sec",
+     "options": [
+      {
+       "nom": "Jambon sec",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Coppa",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Morteau",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Rosette",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Chorizo",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Terrine",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Rillette",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Andouille",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Fromage de tête",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Boudin",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Saucisse sèche",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Jambon blanc",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "magret-de-canard",
+   "nom": "Magret de canard",
+   "plat": "magret-de-canard",
+   "variante": "",
+   "categories": [
+    "Buffet froid"
+   ],
+   "tva": 10,
+   "prixHT": 8.1818,
+   "prixTTC": 9.0
+  },
+  {
+   "id": "saumon-en-bellevue",
+   "nom": "Saumon en bellevue",
+   "plat": "saumon-en-bellevue",
+   "variante": "",
+   "categories": [
+    "Buffet froid"
+   ],
+   "tva": 10,
+   "prixHT": 8.1818,
+   "prixTTC": 9.0
+  },
+  {
+   "id": "saumon-fume",
+   "nom": "Saumon fumé",
+   "plat": "saumon-fume",
+   "variante": "",
+   "categories": [
+    "Buffet froid"
+   ],
+   "tva": 10,
+   "prixHT": 8.1818,
+   "prixTTC": 9.0
+  },
+  {
+   "id": "rosbif",
+   "nom": "Rosbif",
+   "plat": "rosbif",
+   "variante": "",
+   "categories": [
+    "Buffet froid"
+   ],
+   "tva": 10,
+   "prixHT": 8.1818,
+   "prixTTC": 9.0
+  },
+  {
+   "id": "gigot-d-agneau",
+   "nom": "Gigot d'agneau",
+   "plat": "gigot-d-agneau",
+   "variante": "",
+   "categories": [
+    "Buffet froid"
+   ],
+   "tva": 10,
+   "prixHT": 7.2727,
+   "prixTTC": 8.0
+  },
+  {
+   "id": "filet-mignon",
+   "nom": "Filet mignon",
+   "plat": "filet-mignon",
+   "variante": "",
+   "categories": [
+    "Buffet froid"
+   ],
+   "tva": 10,
+   "prixHT": 7.2727,
+   "prixTTC": 8.0
+  },
+  {
+   "id": "blanc-de-poulet-roti",
+   "nom": "Blanc de poulet rôti",
+   "plat": "blanc-de-poulet-roti",
+   "variante": "",
+   "categories": [
+    "Buffet froid"
+   ],
+   "tva": 10,
+   "prixHT": 7.2727,
+   "prixTTC": 8.0
+  },
+  {
+   "id": "terrine-de-poisson",
+   "nom": "Terrine de poisson",
+   "plat": "terrine-de-poisson",
+   "variante": "",
+   "categories": [
+    "Buffet froid"
+   ],
+   "tva": 10,
+   "prixHT": 5.4545,
+   "prixTTC": 6.0
+  },
+  {
+   "id": "roti-de-porc",
+   "nom": "Rôti de porc",
+   "plat": "roti-de-porc",
+   "variante": "",
+   "categories": [
+    "Buffet froid"
+   ],
+   "tva": 10,
+   "prixHT": 5.4545,
+   "prixTTC": 6.0
+  },
+  {
+   "id": "choucroute-garnie",
+   "nom": "Choucroute garnie",
+   "plat": "choucroute-garnie",
+   "variante": "knacks, saucisses fumées, palette et poitrine de porc",
+   "categories": [
+    "Plats chauds"
+   ],
+   "tva": 10,
+   "prixHT": 11.3636,
+   "prixTTC": 12.5
+  },
+  {
+   "id": "navarin-d-agneau",
+   "nom": "Navarin d'agneau",
+   "plat": "navarin-d-agneau",
+   "variante": "",
+   "categories": [
+    "Plats chauds"
+   ],
+   "tva": 10,
+   "prixHT": 10.9091,
+   "prixTTC": 12.0
+  },
+  {
+   "id": "blanquette-de-veau",
+   "nom": "Blanquette de veau",
+   "plat": "blanquette-de-veau",
+   "variante": "",
+   "categories": [
+    "Plats chauds"
+   ],
+   "tva": 10,
+   "prixHT": 10.9091,
+   "prixTTC": 12.0
+  },
+  {
+   "id": "langue-de-buf-sauce-piquante",
+   "nom": "Langue de bœuf sauce piquante",
+   "plat": "langue-de-buf-sauce-piquante",
+   "variante": "",
+   "categories": [
+    "Plats chauds"
+   ],
+   "tva": 10,
+   "prixHT": 10.9091,
+   "prixTTC": 12.0
+  },
+  {
+   "id": "rougail-saucisse",
+   "nom": "Rougail saucisse",
+   "plat": "rougail-saucisse",
+   "variante": "riz et haricots rouges",
+   "categories": [
+    "Plats chauds"
+   ],
+   "tva": 10,
+   "prixHT": 10.9091,
+   "prixTTC": 12.0
+  },
+  {
+   "id": "buf-bourguignon",
+   "nom": "Bœuf bourguignon",
+   "plat": "buf-bourguignon",
+   "variante": "",
+   "categories": [
+    "Plats chauds"
+   ],
+   "tva": 10,
+   "prixHT": 10.0,
+   "prixTTC": 11.0
+  },
+  {
+   "id": "carri-poulet",
+   "nom": "Carri poulet",
+   "plat": "carri-poulet",
+   "variante": "",
+   "categories": [
+    "Plats chauds"
+   ],
+   "tva": 10,
+   "prixHT": 10.0,
+   "prixTTC": 11.0
+  },
+  {
+   "id": "colombo-de-poulet",
+   "nom": "Colombo de poulet",
+   "plat": "colombo-de-poulet",
+   "variante": "",
+   "categories": [
+    "Plats chauds"
+   ],
+   "tva": 10,
+   "prixHT": 10.0,
+   "prixTTC": 11.0
+  },
+  {
+   "id": "chili-con-carne",
+   "nom": "Chili con carne",
+   "plat": "chili-con-carne",
+   "variante": "",
+   "categories": [
+    "Plats chauds"
+   ],
+   "tva": 10,
+   "prixHT": 9.0909,
+   "prixTTC": 10.0
+  },
+  {
+   "id": "lasagne",
+   "nom": "Lasagne",
+   "plat": "lasagne",
+   "variante": "400 g",
+   "categories": [
+    "Plats chauds"
+   ],
+   "tva": 10,
+   "prixHT": 9.0909,
+   "prixTTC": 10.0
+  },
+  {
+   "id": "tartiflette",
+   "nom": "Tartiflette",
+   "plat": "tartiflette",
+   "variante": "400 g",
+   "categories": [
+    "Plats chauds"
+   ],
+   "tva": 10,
+   "prixHT": 8.1818,
+   "prixTTC": 9.0
+  },
+  {
+   "id": "hachis-parmentier",
+   "nom": "Hachis parmentier",
+   "plat": "hachis-parmentier",
+   "variante": "400 g",
+   "categories": [
+    "Plats chauds"
+   ],
+   "tva": 10,
+   "prixHT": 8.1818,
+   "prixTTC": 9.0
+  },
+  {
+   "id": "garniture",
+   "nom": "Garniture",
+   "plat": "garniture",
+   "variante": "",
+   "categories": [
+    "Plats chauds"
+   ],
+   "tva": 10,
+   "prixHT": 1.8182,
+   "prixTTC": 2.0,
+   "choix": [
+    {
+     "id": "choix",
+     "nom": "Au choix",
+     "defaut": "Gratin chouchou",
+     "options": [
+      {
+       "nom": "Gratin chouchou",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Gratin dauphinois",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Pommes de terre grenaille",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Purée",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Pommes de terre",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Riz",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Pâtes",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Salade verte (60 g)",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fromages",
+   "nom": "Plateau de fromages",
+   "plat": "fromages",
+   "variante": "",
+   "categories": [
+    "Fromages et desserts"
+   ],
+   "tva": 10,
+   "prixHT": 2.0,
+   "prixTTC": 2.2,
+   "choix": [
+    {
+     "id": "choix",
+     "nom": "Fromage",
+     "defaut": "Brillat-savarin",
+     "options": [
+      {
+       "nom": "Brillat-savarin",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Époisses",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Comté",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Langres",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Chaource",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Munster",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Morbier",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Chèvre",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Tomme de Savoie",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Brie",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dessert",
+   "nom": "Dessert",
+   "plat": "dessert",
+   "variante": "",
+   "categories": [
+    "Fromages et desserts"
+   ],
+   "tva": 10,
+   "prixHT": 2.7273,
+   "prixTTC": 3.0,
+   "choix": [
+    {
+     "id": "choix",
+     "nom": "Au choix",
+     "defaut": "Crème brûlée",
+     "options": [
+      {
+       "nom": "Crème brûlée",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Panna cotta à la mangue en verrine",
+       "supplementHT": 0.4545
+      },
+      {
+       "nom": "Panna cotta aux fruits rouges en verrine",
+       "supplementHT": 0.4545
+      },
+      {
+       "nom": "Gâteau de patate douce",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Mousse au chocolat en verrine",
+       "supplementHT": 0.4545
+      },
+      {
+       "nom": "Île flottante",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Tarte aux pommes",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Tarte au flan",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Crème caramel",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Crème renversée",
+       "supplementHT": 0
+      },
+      {
+       "nom": "Salade de fruits",
+       "supplementHT": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "services": []
+}
