@@ -21,5 +21,5 @@
     '<button type="button" aria-label="Fermer">×</button>';
   el.querySelector('a').addEventListener('click', function () { setTimeout(close, 800); });
   el.querySelector('button').addEventListener('click', close);
-  setTimeout(function () { document.body.appendChild(el); requestAnimationFrame(function () { el.classList.add('on'); }); }, 6000);
+  setTimeout(function () { document.body.appendChild(el); requestAnimationFrame(function () { el.classList.add('on'); }); }, 400);
 })();
