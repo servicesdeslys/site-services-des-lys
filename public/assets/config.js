@@ -3,7 +3,7 @@
 // et ERP_URL/api/public/demande. Tant qu'elle est vide, la page lit assets/carte-exemple.json
 // et l'envoi est seulement simulé.
 window.SDL_CONFIG = {
-  ERP_URL: "",
+  ERP_URL: "https://erp-sdl.netlify.app",
   CARTE_SECOURS: "../assets/carte-exemple.json",
   TELEPHONE: "06 83 55 77 40",
   TELEPHONE_LIEN: "+33683557740",
