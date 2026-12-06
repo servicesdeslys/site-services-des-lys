@@ -48,7 +48,8 @@
       }
      ]
     }
-   ]
+   ],
+   "nature": "plat"
   },
   {
    "id": "buffet-elegance-l",
@@ -77,7 +78,8 @@
       }
      ]
     }
-   ]
+   ],
+   "nature": "plat"
   },
   {
    "id": "buffet-elegance-m",
@@ -106,7 +108,8 @@
       }
      ]
     }
-   ]
+   ],
+   "nature": "plat"
   },
   {
    "id": "plateau-repas-confort",
@@ -118,7 +121,8 @@
    ],
    "tva": 10,
    "prixHT": 16.8182,
-   "prixTTC": 18.5
+   "prixTTC": 18.5,
+   "nature": "plat"
   },
   {
    "id": "plateau-repas-essentiel",
@@ -130,7 +134,8 @@
    ],
    "tva": 10,
    "prixHT": 14.0909,
-   "prixTTC": 15.5
+   "prixTTC": 15.5,
+   "nature": "plat"
   },
   {
    "id": "plateau-repas-express",
@@ -142,7 +147,8 @@
    ],
    "tva": 10,
    "prixHT": 12.2727,
-   "prixTTC": 13.5
+   "prixTTC": 13.5,
+   "nature": "plat"
   },
   {
    "id": "planche-apero-l",
@@ -161,7 +167,8 @@
     "pieceHT": 0,
     "longueurCm": 0,
     "largeurCm": 0
-   }
+   },
+   "nature": "plat"
   },
   {
    "id": "planche-apero-m",
@@ -180,7 +187,8 @@
     "pieceHT": 0,
     "longueurCm": 0,
     "largeurCm": 0
-   }
+   },
+   "nature": "plat"
   },
   {
    "id": "planche-apero-s",
@@ -199,7 +207,8 @@
     "pieceHT": 0,
     "longueurCm": 0,
     "largeurCm": 0
-   }
+   },
+   "nature": "plat"
   },
   {
    "id": "plateau-amuse-16",
@@ -218,7 +227,8 @@
     "pieceHT": 1.1364,
     "longueurCm": 0,
     "largeurCm": 0
-   }
+   },
+   "nature": "plat"
   },
   {
    "id": "plateau-amuse-12",
@@ -237,7 +247,8 @@
     "pieceHT": 1.2121,
     "longueurCm": 0,
     "largeurCm": 0
-   }
+   },
+   "nature": "plat"
   },
   {
    "id": "plateau-amuse-6",
@@ -256,7 +267,8 @@
     "pieceHT": 1.2879,
     "longueurCm": 0,
     "largeurCm": 0
-   }
+   },
+   "nature": "plat"
   },
   {
    "id": "amuse-bouches",
@@ -357,7 +369,8 @@
       }
      ]
     }
-   ]
+   ],
+   "nature": "plat"
   },
   {
    "id": "verrines",
@@ -426,7 +439,8 @@
       }
      ]
     }
-   ]
+   ],
+   "nature": "plat"
   },
   {
    "id": "crudites",
@@ -479,7 +493,8 @@
       }
      ]
     }
-   ]
+   ],
+   "nature": "plat"
   },
   {
    "id": "salades-composees",
@@ -536,7 +551,8 @@
       }
      ]
     }
-   ]
+   ],
+   "nature": "plat"
   },
   {
    "id": "charcuterie",
@@ -605,7 +621,8 @@
       }
      ]
     }
-   ]
+   ],
+   "nature": "plat"
   },
   {
    "id": "magret-de-canard",
@@ -617,7 +634,8 @@
    ],
    "tva": 10,
    "prixHT": 8.1818,
-   "prixTTC": 9.0
+   "prixTTC": 9.0,
+   "nature": "plat"
   },
   {
    "id": "saumon-en-bellevue",
@@ -629,7 +647,8 @@
    ],
    "tva": 10,
    "prixHT": 8.1818,
-   "prixTTC": 9.0
+   "prixTTC": 9.0,
+   "nature": "plat"
   },
   {
    "id": "saumon-fume",
@@ -641,7 +660,8 @@
    ],
    "tva": 10,
    "prixHT": 8.1818,
-   "prixTTC": 9.0
+   "prixTTC": 9.0,
+   "nature": "plat"
   },
   {
    "id": "rosbif",
@@ -653,7 +673,8 @@
    ],
    "tva": 10,
    "prixHT": 8.1818,
-   "prixTTC": 9.0
+   "prixTTC": 9.0,
+   "nature": "plat"
   },
   {
    "id": "gigot-d-agneau",
@@ -665,7 +686,8 @@
    ],
    "tva": 10,
    "prixHT": 7.2727,
-   "prixTTC": 8.0
+   "prixTTC": 8.0,
+   "nature": "plat"
   },
   {
    "id": "filet-mignon",
@@ -677,7 +699,8 @@
    ],
    "tva": 10,
    "prixHT": 7.2727,
-   "prixTTC": 8.0
+   "prixTTC": 8.0,
+   "nature": "plat"
   },
   {
    "id": "blanc-de-poulet-roti",
@@ -689,7 +712,8 @@
    ],
    "tva": 10,
    "prixHT": 7.2727,
-   "prixTTC": 8.0
+   "prixTTC": 8.0,
+   "nature": "plat"
   },
   {
    "id": "terrine-de-poisson",
@@ -701,7 +725,8 @@
    ],
    "tva": 10,
    "prixHT": 5.4545,
-   "prixTTC": 6.0
+   "prixTTC": 6.0,
+   "nature": "plat"
   },
   {
    "id": "roti-de-porc",
@@ -713,7 +738,8 @@
    ],
    "tva": 10,
    "prixHT": 5.4545,
-   "prixTTC": 6.0
+   "prixTTC": 6.0,
+   "nature": "plat"
   },
   {
    "id": "choucroute-garnie",
@@ -725,7 +751,8 @@
    ],
    "tva": 10,
    "prixHT": 11.3636,
-   "prixTTC": 12.5
+   "prixTTC": 12.5,
+   "nature": "plat"
   },
   {
    "id": "navarin-d-agneau",
@@ -737,7 +764,8 @@
    ],
    "tva": 10,
    "prixHT": 10.9091,
-   "prixTTC": 12.0
+   "prixTTC": 12.0,
+   "nature": "plat"
   },
   {
    "id": "blanquette-de-veau",
@@ -749,7 +777,8 @@
    ],
    "tva": 10,
    "prixHT": 10.9091,
-   "prixTTC": 12.0
+   "prixTTC": 12.0,
+   "nature": "plat"
   },
   {
    "id": "langue-de-buf-sauce-piquante",
@@ -761,7 +790,8 @@
    ],
    "tva": 10,
    "prixHT": 10.9091,
-   "prixTTC": 12.0
+   "prixTTC": 12.0,
+   "nature": "plat"
   },
   {
    "id": "rougail-saucisse",
@@ -773,7 +803,8 @@
    ],
    "tva": 10,
    "prixHT": 10.9091,
-   "prixTTC": 12.0
+   "prixTTC": 12.0,
+   "nature": "plat"
   },
   {
    "id": "buf-bourguignon",
@@ -785,7 +816,8 @@
    ],
    "tva": 10,
    "prixHT": 10.0,
-   "prixTTC": 11.0
+   "prixTTC": 11.0,
+   "nature": "plat"
   },
   {
    "id": "carri-poulet",
@@ -797,7 +829,8 @@
    ],
    "tva": 10,
    "prixHT": 10.0,
-   "prixTTC": 11.0
+   "prixTTC": 11.0,
+   "nature": "plat"
   },
   {
    "id": "colombo-de-poulet",
@@ -809,7 +842,8 @@
    ],
    "tva": 10,
    "prixHT": 10.0,
-   "prixTTC": 11.0
+   "prixTTC": 11.0,
+   "nature": "plat"
   },
   {
    "id": "chili-con-carne",
@@ -821,7 +855,8 @@
    ],
    "tva": 10,
    "prixHT": 9.0909,
-   "prixTTC": 10.0
+   "prixTTC": 10.0,
+   "nature": "plat"
   },
   {
    "id": "lasagne",
@@ -833,7 +868,8 @@
    ],
    "tva": 10,
    "prixHT": 9.0909,
-   "prixTTC": 10.0
+   "prixTTC": 10.0,
+   "nature": "plat"
   },
   {
    "id": "tartiflette",
@@ -845,7 +881,8 @@
    ],
    "tva": 10,
    "prixHT": 8.1818,
-   "prixTTC": 9.0
+   "prixTTC": 9.0,
+   "nature": "plat"
   },
   {
    "id": "hachis-parmentier",
@@ -857,7 +894,8 @@
    ],
    "tva": 10,
    "prixHT": 8.1818,
-   "prixTTC": 9.0
+   "prixTTC": 9.0,
+   "nature": "plat"
   },
   {
    "id": "garniture",
@@ -910,7 +948,8 @@
       }
      ]
     }
-   ]
+   ],
+   "nature": "plat"
   },
   {
    "id": "fromages",
@@ -971,7 +1010,8 @@
       }
      ]
     }
-   ]
+   ],
+   "nature": "plat"
   },
   {
    "id": "dessert",
@@ -1036,8 +1076,52 @@
       }
      ]
     }
-   ]
+   ],
+   "nature": "plat"
+  },
+  {
+   "id": "eau-plate-50cl",
+   "nom": "Eau plate 50 cl",
+   "plat": "eau-plate-50cl",
+   "variante": "",
+   "categories": [
+    "Boissons"
+   ],
+   "tva": 5.5,
+   "nature": "boisson",
+   "prixHT": 1.2,
+   "choix": []
+  },
+  {
+   "id": "vin-rouge-75cl",
+   "nom": "Vin rouge 75 cl",
+   "plat": "vin-rouge-75cl",
+   "variante": "",
+   "categories": [
+    "Boissons"
+   ],
+   "tva": 20,
+   "nature": "alcool",
+   "prixHT": 8.0,
+   "choix": []
   }
  ],
- "services": []
+ "services": [
+  {
+   "id": "personnel-service",
+   "libelle": "Personnel de service",
+   "unite": "heure",
+   "prixHT": 32.0,
+   "tva": 20,
+   "nature": "service"
+  },
+  {
+   "id": "location-vaisselle",
+   "libelle": "Location de vaisselle",
+   "unite": "personne",
+   "prixHT": 1.5,
+   "tva": 20,
+   "nature": "service"
+  }
+ ]
 }

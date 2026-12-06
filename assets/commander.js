@@ -11,9 +11,9 @@
   var lien = '<a href="tel:' + TEL_LIEN + '">' + TEL + "</a>";
 
   var S = {
-    carte: null, groupes: [], parId: {}, cats: [], convives: 30, liaison: "", panier: {}, ordre: [], services: {}, rubrique: "tout",
+    carte: null, groupes: [], parId: {}, cats: [], convives: 30, liaison: "froide", client: "", panier: {}, ordre: [], services: {}, rubrique: "tout",
     etape: 0, max: 0, aideEtape: 0, parcours: "", envoye: false,
-    aide: { occ: "", nb: 30, date: "", budget: "", liaison: "" },
+    aide: { occ: "", nb: 30, date: "", budget: "", liaison: "" }, aller: "",
     infos: { type_client: "Particulier", recontact: "Téléphone", mode: "Livraison", acces: [], equipements: [], regimes: [], extras: [], groupes: [] }
   };
   var I = S.infos;
@@ -54,57 +54,89 @@
     (p.choix || []).forEach(function (t) { var o = t.options.find(function (x) { return x.nom === choix[t.id]; }); if (o) u += Number(o.supplementHT) || 0; });
     return u;
   }
+  /* ---------- TVA : le taux dépend de la commande ---------- */
+  var pro = function () { return S.client === "pro"; };
+  var suf = function () { return pro() ? " HT" : " TTC"; };
+  function nourriture() { return S.ordre.some(function (c) { return S.panier[c]; }); }
+  function avecService() {
+    if (!nourriture()) return false;
+    if (I.personnel && I.personnel !== "Sans personnel") return true;
+    if (I.vaisselle === "Vaisselle en location") return true;
+    return ((S.carte && S.carte.services) || []).some(function (s) { return S.services[s.id] && s.nature === "service"; });
+  }
+  function ctxTva() { return { service: avecService(), nourriture: nourriture(), mode: S.liaison === "chaude" ? "chaude" : "froide" }; }
+  function moteurActif() { return (S.carte.plats || []).some(function (p) { return p.nature; }); }
+  function taux(x, genre, c) {
+    if (!x.nature) return Number(x.tva) || (genre === "service" ? 20 : 10);
+    if (x.nature === "alcool") return 20;
+    if (c.nourriture && c.service) return 10;
+    if (x.nature === "boisson") return 5.5;
+    if (x.nature === "plat") return c.mode === "chaude" ? 10 : 5.5;
+    if (x.nature === "livraison" && c.nourriture) return c.mode === "chaude" ? 10 : 5.5;
+    return 20;
+  }
+  function aff(p, ht, c) { return pro() ? ht : ht * (1 + taux(p, "plat", c || ctxTva()) / 100); }
   function qteDefaut(p) { return p.plateau ? 1 : S.convives; }
   function libUnite(p, q) { return p.plateau ? (q > 1 ? "plateaux" : "plateau") : (q > 1 ? "portions" : "portion"); }
   function libPlat(p) { return p.nom + (p.variante ? " · " + p.variante : ""); }
   function libChoix(p, c) { return (p.choix || []).filter(function (t) { return t.options.length > 1; }).map(function (t) { return c[t.id]; }).filter(Boolean).join(" · "); }
 
   function calcul() {
-    var L = [], ht = 0, tva = {};
+    var L = [], ht = 0, tva = {}, c = ctxTva();
     S.ordre.forEach(function (cle) {
       var e = S.panier[cle]; if (!e) return; var p = S.parId[e.id]; if (!p) return;
-      var q = e.auto ? qteDefaut(p) : e.qte, u = prixUnitaire(p, e.choix), t = u * q, taux = Number(p.tva) || 10;
-      ht += t; tva[taux] = (tva[taux] || 0) + t * taux / 100;
-      L.push({ p: p, q: q, u: u, ht: t, choix: e.choix, lib: libChoix(p, e.choix) });
+      var q = e.auto ? qteDefaut(p) : e.qte, u = prixUnitaire(p, e.choix), t = u * q, tx = taux(p, "plat", c);
+      ht += t; tva[tx] = (tva[tx] || 0) + t * tx / 100;
+      L.push({ p: p, q: q, u: u, ht: t, ttc: t * (1 + tx / 100), tx: tx, choix: e.choix, lib: libChoix(p, e.choix) });
     });
     (S.carte.services || []).forEach(function (s) {
       var q = S.services[s.id]; if (!q) return;
-      var t = (Number(s.prixHT) || 0) * q, taux = Number(s.tva) || 20;
-      ht += t; tva[taux] = (tva[taux] || 0) + t * taux / 100;
-      L.push({ service: s, q: q, ht: t });
+      var t = (Number(s.prixHT) || 0) * q, tx = taux(s, "service", c);
+      ht += t; tva[tx] = (tva[tx] || 0) + t * tx / 100;
+      L.push({ service: s, q: q, ht: t, ttc: t * (1 + tx / 100), tx: tx });
     });
     var tv = 0; Object.keys(tva).forEach(function (k) { tv += tva[k]; });
-    return { L: L, ht: ht, tva: tva, ttc: ht + tv };
+    return { L: L, ht: ht, tva: tva, ttc: ht + tv, ctx: c };
   }
 
   /* ---------- Navigation ---------- */
   function vue(v) {
-    ["entree", "aide", "composer"].forEach(function (x) { $("v-" + x).classList.toggle("on", x === v); });
-    $("changer").hidden = v === "entree" || S.envoye;
+    ["entree", "qui", "aide", "composer"].forEach(function (x) { $("v-" + x).classList.toggle("on", x === v); });
+    $("changer").hidden = v === "entree" || v === "qui" || S.envoye;
     document.body.dataset.vue = v;
     window.scrollTo(0, 0);
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-aller]"); if (!b || !S.carte) return;
-    if (b.dataset.aller === "composer") { S.parcours = "composer"; S.etape = 0; rendre(); vue("composer"); }
+    S.aller = b.dataset.aller;
+    if (!S.client) { vue("qui"); return; }
+    demarrer();
+  });
+  function demarrer() {
+    if (S.aller === "composer") { S.parcours = "composer"; S.etape = 0; rendre(); vue("composer"); }
     else { S.parcours = "aide"; S.aideEtape = 0; scene(); vue("aide"); }
+  }
+  function choisirClient(v) { S.client = v; I.type_client = v === "pro" ? "Professionnel" : "Particulier"; }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-client]"); if (!b || !S.carte) return;
+    choisirClient(b.dataset.client); demarrer();
   });
   $("changer").onclick = function () { vue("entree"); };
 
   /* ---------- J'ai besoin d'aide ---------- */
   var OCC = [["entreprise", "Un repas d'entreprise"], ["mariage", "Un mariage"], ["anniversaire", "Un anniversaire"], ["association", "Une fête d'association"], ["autre", "Autre chose"]];
   var BUD = [["bas", "Moins de 15 €", 0, 15], ["moyen", "15 à 25 €", 15, 25], ["haut", "Plus de 25 €", 25, 999], ["nsp", "Je ne sais pas", 0, 999]];
-  var QA = ["Pour quelle occasion ?", "Combien serez-vous ?", "Quand ?", "Quel budget par personne ?", "Froid ou chaud ?", "Voilà ce que je vous propose."];
+  var QA = ["Pour quelle occasion ?", "Combien serez-vous ?", "Quand ?", "Quel budget par personne ?", "Comment recevez-vous votre buffet ?", "Voilà ce que je vous propose."];
   function phrase() {
     var A = S.aide, b = function (v) { return "<span>" + esc(v) + "</span>"; };
     if (!A.occ) { $("phrase").innerHTML = "Votre buffet se compose ici, mot après mot."; return; }
     var h = b(OCC.find(function (o) { return o[0] === A.occ; })[1]) + " pour " + b(A.nb) + " personnes";
     if (A.date) h += ", le " + b(dateFr(A.date));
     if (A.budget && A.budget !== "nsp") h += ", autour de " + b(BUD.find(function (x) { return x[0] === A.budget; })[1].toLowerCase()) + " par personne";
-    if (A.liaison) h += ", " + b(A.liaison === "froide" ? "en buffet froid" : A.liaison === "chaude" ? "avec du chaud" : "froid ou chaud");
+    if (A.liaison) h += ", " + b(A.liaison === "froide" ? "livré froid" : A.liaison === "chaude" ? "livré chaud" : "livré froid ou chaud");
     $("phrase").innerHTML = h + ".";
   }
-  function ttcRow(p) { return prixUnitaire(p, choixDefaut(p)) * (1 + (Number(p.tva) || 10) / 100); }
+  function ttcRow(p) { return aff(p, prixUnitaire(p, choixDefaut(p)), { service: false, nourriture: true, mode: S.aide.liaison === "chaude" ? "chaude" : "froide" }); }
   function propositions() {
     var A = S.aide, bud = BUD.find(function (x) { return x[0] === A.budget; }) || BUD[3];
     var parCat = S.cats.map(function (c) {
@@ -139,13 +171,13 @@
     if (st === 0) h += mots(OCC, "occ");
     if (st === 1) h += '<div class="gros"><button type="button" class="rond" data-n="-5" aria-label="Cinq de moins">−</button><output>' + A.nb + '</output><button type="button" class="rond" data-n="5" aria-label="Cinq de plus">+</button></div><p class="sub">Enfants compris. Vous pourrez ajuster ensuite.</p>';
     if (st === 2) h += '<input class="champ" type="date" id="a-date" value="' + esc(A.date) + '" aria-label="Date de la réception"><p class="sub">Je vérifie ensuite ma disponibilité pour ce jour-là.</p>';
-    if (st === 3) h += mots(BUD.map(function (b) { return [b[0], b[1]]; }), "budget") + '<p class="sub">Prix TTC par personne, hors livraison et service.</p>';
-    if (st === 4) h += mots([["froide", "Un buffet froid"], ["chaude", "Avec du chaud"], ["nsp", "Peu importe"]], "liaison");
+    if (st === 3) h += mots(BUD.map(function (b) { return [b[0], b[1]]; }), "budget") + '<p class="sub">Prix' + suf() + ' par personne, hors livraison et service.</p>';
+    if (st === 4) h += mots([["froide", "Livré froid, je réchauffe sur place"], ["chaude", "Livré chaud, prêt à servir"], ["nsp", "Peu importe"]], "liaison");
     if (st === 5) {
       var P = propositions(); S._props = P;
       h += '<p class="intro-prop">Pour ' + A.nb + ' personnes, voici ' + (P.length > 1 ? "deux menus composés à partir de la carte. Choisissez-en un" : "un menu composé à partir de la carte. Choisissez-le") + ', vous pourrez tout modifier.</p><div class="props">';
       P.forEach(function (x, i) {
-        h += '<div class="prop"><h3>' + esc(x.nom) + "</h3><p>" + x.r.sel.map(function (p) { return esc(libPlat(p)); }).join(", ") + '</p><p class="px"><b>' + EUR(x.r.ttc * A.nb) + "</b> TTC environ, soit " + EUR(x.r.ttc) + ' par personne</p><button type="button" class="mot" data-prop="' + i + '"><span>Choisir ce menu</span></button></div>';
+        h += '<div class="prop"><h3>' + esc(x.nom) + "</h3><p>" + x.r.sel.map(function (p) { return esc(libPlat(p)); }).join(", ") + '</p><p class="px"><b>' + EUR(x.r.ttc * A.nb) + "</b>" + suf() + " environ, soit " + EUR(x.r.ttc) + ' par personne</p><button type="button" class="mot" data-prop="' + i + '"><span>Choisir ce menu</span></button></div>';
       });
       h += '</div><p class="sub">Estimation indicative, hors livraison et service. Le devis fait foi.</p>';
     }
@@ -186,8 +218,9 @@
 
   function paneMenu() {
     var h = '<h1>Composez votre buffet</h1><p class="ent">Ajoutez vos plats, l\'estimation se met à jour en direct.</p>';
-    h += '<div class="reglages"><label for="nb">Convives</label><input class="num" id="nb" type="number" min="1" inputmode="numeric" value="' + S.convives + '"><span class="pil">' +
-      ["froide", "chaude"].map(function (l) { return '<button type="button" data-lia="' + l + '" aria-pressed="' + (S.liaison === l) + '">Liaison ' + l + "</button>"; }).join("") + "</span></div>";
+    h += '<div class="reglages"><label for="nb">Convives</label><input class="num" id="nb" type="number" min="1" inputmode="numeric" value="' + S.convives + '"></div>';
+    h += '<div class="reglages"><span class="lab">Vous êtes</span><span class="pil">' + [["part", "Particulier"], ["pro", "Professionnel"]].map(function (l) { return '<button type="button" data-cli="' + l[0] + '" aria-pressed="' + (S.client === l[0]) + '">' + l[1] + "</button>"; }).join("") + "</span></div>";
+    h += '<div class="reglages"><span class="lab">Comment recevez-vous votre buffet ?</span><span class="pil">' + [["chaude", "Livré chaud, prêt à servir"], ["froide", "Livré froid, je réchauffe sur place"]].map(function (l) { return '<button type="button" data-lia="' + l[0] + '" aria-pressed="' + (S.liaison === l[0]) + '">' + l[1] + "</button>"; }).join("") + "</span></div>";
     h += '<div class="rubs"><button type="button" data-rub="tout" aria-pressed="' + (S.rubrique === "tout") + '">Tout</button>' + S.cats.map(function (c) { return '<button type="button" data-rub="' + esc(c) + '" aria-pressed="' + (S.rubrique === c) + '">' + esc(c) + "</button>"; }).join("") + "</div>";
     S.cats.forEach(function (c) {
       if (S.rubrique !== "tout" && S.rubrique !== c) return;
@@ -200,21 +233,21 @@
   }
   function carteGroupe(g) {
     var e = S.panier[g.cle], on = !!e, p = on ? S.parId[e.id] : g.rows[0];
-    var dep = g.rows.length > 1 ? "Dès " + EUR(g.min) : EUR(g.max);
+    var cx = ctxTva(), dep = g.rows.length > 1 ? "Dès " + EUR(aff(g.rows[g.rows.length - 1], g.min, cx)) : EUR(aff(g.rows[0], g.max, cx));
     var unite = p.plateau ? "plateau" : "portion";
     var h = '<div class="cp' + (on ? " on" : "") + '"><button type="button" class="tete" data-g="' + esc(g.cle) + '" aria-pressed="' + on + '"><h3>' + esc(g.nom) + "</h3>";
     if (g.rows.length === 1 && p.variante) h += '<p class="d">' + esc(p.variante) + "</p>";
     if (p.plateau && p.plateau.pieces) h += '<p class="d">' + p.plateau.pieces + " pièces" + (p.plateau.longueurCm ? ", " + p.plateau.longueurCm + " x " + p.plateau.largeurCm + " cm" : "") + "</p>";
-    h += '<span class="pr"><span>' + dep + " HT / " + unite + "</span><i>" + (on ? "Retirer" : "Ajouter") + "</i></span></button>";
+    h += '<span class="pr"><span>' + dep + suf() + " / " + unite + "</span><i>" + (on ? "Retirer" : "Ajouter") + "</i></span></button>";
     if (on) {
       if (g.rows.length > 1) {
-        h += '<div class="gr">Format</div><div class="pil">' + g.rows.map(function (r) { return '<button type="button" data-g="' + esc(g.cle) + '" data-row="' + esc(r.id) + '" aria-pressed="' + (r.id === e.id) + '">' + esc(r.variante || r.nom) + " <small>" + EUR(prixBase(r)) + "</small></button>"; }).join("") + "</div>";
+        h += '<div class="gr">Format</div><div class="pil">' + g.rows.map(function (r) { return '<button type="button" data-g="' + esc(g.cle) + '" data-row="' + esc(r.id) + '" aria-pressed="' + (r.id === e.id) + '">' + esc(r.variante || r.nom) + " <small>" + EUR(aff(r, prixBase(r), cx)) + (pro() ? " HT" : "") + "</small></button>"; }).join("") + "</div>";
       }
       (p.choix || []).forEach(function (t) {
         if (t.options.length < 2) return;
         h += '<div class="gr">' + esc(t.nom) + '</div><div class="pil">' + t.options.map(function (o) {
           var s = Number(o.supplementHT) || 0;
-          return '<button type="button" data-g="' + esc(g.cle) + '" data-tiroir="' + esc(t.id) + '" data-opt="' + esc(o.nom) + '" aria-pressed="' + (e.choix[t.id] === o.nom) + '">' + esc(o.nom) + (s ? " <small>+" + EUR(s) + "</small>" : "") + "</button>";
+          return '<button type="button" data-g="' + esc(g.cle) + '" data-tiroir="' + esc(t.id) + '" data-opt="' + esc(o.nom) + '" aria-pressed="' + (e.choix[t.id] === o.nom) + '">' + esc(o.nom) + (s ? " <small>+" + EUR(aff(p, s, cx)) + (pro() ? " HT" : "") + "</small>" : "") + "</button>";
         }).join("") + "</div>";
       });
       var q = e.auto ? qteDefaut(p) : e.qte;
@@ -225,6 +258,7 @@
 
   $("pane").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.cli) { choisirClient(b.dataset.cli); garderScroll(rendre); return; }
     if (b.dataset.lia) { S.liaison = b.dataset.lia; garderScroll(rendre); return; }
     if (b.dataset.rub) { S.rubrique = b.dataset.rub; rendre(); return; }
     if (b.dataset.suite) { suite(Number(b.dataset.suite)); return; }
@@ -275,12 +309,13 @@
     var cle = b.dataset.pill, v = b.dataset.v;
     if (b.dataset.multi === "1") { var a = I[cle] || []; var i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); I[cle] = a; }
     else I[cle] = v;
-    if (cle === "liaison_choix") S.liaison = v === "Chaude" ? "chaude" : "froide";
+    if (cle === "liaison_choix") S.liaison = v.indexOf("chaud") >= 0 ? "chaude" : "froide";
+    if (cle === "type_client") S.client = v === "Professionnel" ? "pro" : "part";
     garderScroll(rendre);
   }
   function paneInfos(n) {
     if (I.convives == null) I.convives = S.convives;
-    I.liaison_choix = S.liaison === "chaude" ? "Chaude" : S.liaison === "froide" ? "Froide" : "";
+    I.liaison_choix = S.liaison === "chaude" ? "Livré chaud, prêt à servir" : "Livré froid, je réchauffe sur place";
     var g = "";
     if (n === 1) {
       g += groupe("Vous êtes", pills("type_client", ["Particulier", "Professionnel"]));
@@ -304,7 +339,7 @@
         g += champ("acces_note", "Précisions sur l'accès", "text", 'placeholder="Code, horaires de livraison, contact sur place"', true);
       }
       g += groupe("Équipements sur place", pills("equipements", ["Réfrigérateur", "Four", "Plaques", "Prises électriques", "Tables", "Point d'eau", "Aucun"], true), true);
-      g += groupe("Liaison", pills("liaison_choix", ["Froide", "Chaude"]));
+      g += groupe("Comment recevez-vous votre buffet ?", pills("liaison_choix", ["Livré chaud, prêt à servir", "Livré froid, je réchauffe sur place"]), true);
       g += groupe("Installation du buffet", pills("installation", ["Oui", "Non"]));
       g += groupe("Maintien au chaud", pills("maintien", ["Oui", "Non"]));
       g += groupe("Reprise du matériel", pills("reprise", ["Oui", "Non"]));
@@ -316,7 +351,7 @@
       if (sv.length) {
         g += groupe("Services", sv.map(function (s) {
           var q = S.services[s.id];
-          return '<div class="pil" style="margin-bottom:6px"><button type="button" data-svc="' + esc(s.id) + '" aria-pressed="' + !!q + '">' + esc(s.libelle) + " <small>" + EUR(Number(s.prixHT) || 0) + " HT / " + esc(s.unite || "") + "</small></button>" +
+          return '<div class="pil" style="margin-bottom:6px"><button type="button" data-svc="' + esc(s.id) + '" aria-pressed="' + !!q + '">' + esc(s.libelle) + " <small>" + EUR(pro() ? Number(s.prixHT) || 0 : (Number(s.prixHT) || 0) * (1 + taux(s, "service", ctxTva()) / 100)) + suf() + " / " + esc(s.unite || "") + "</small></button>" +
             (q ? ' <input class="num" type="number" min="1" inputmode="numeric" data-svcq="' + esc(s.id) + '" value="' + q + '" aria-label="Quantité">' : "") + "</div>";
         }).join(""), true);
       }
@@ -348,15 +383,17 @@
   function ticket() {
     var r = calcul(), t = $("ticket"), h = "<h2>Votre estimation</h2>";
     if (!r.L.length) h += '<p class="vide">Ajoutez un plat pour commencer.</p>';
+    else h += '<p class="mini">Détail des lignes en ' + (pro() ? "HT" : "TTC") + ".</p>";
     r.L.forEach(function (l) {
       var nom = l.service ? l.service.libelle : libPlat(l.p), det = l.service ? l.q + " " + (l.service.unite || "") : l.q + " " + libUnite(l.p, l.q) + (l.lib ? " · " + l.lib : "");
-      h += '<div class="tl"><span>' + esc(nom) + " <i>" + esc(det) + '</i></span><span class="m">' + EUR(l.ht) + "</span></div>";
+      h += '<div class="tl"><span>' + esc(nom) + " <i>" + esc(det) + '</i></span><span class="m">' + EUR(pro() ? l.ht : l.ttc) + "</span></div>";
     });
     if (r.L.length) {
       h += '<div class="tl tot"><span>Total HT</span><span class="m">' + EUR(r.ht) + "</span></div>";
       Object.keys(r.tva).forEach(function (k) { h += '<div class="tl"><span>TVA ' + String(k).replace(".", ",") + ' %</span><span class="m">' + EUR(r.tva[k]) + "</span></div>"; });
       h += '<div class="tl ttc"><span>Total TTC</span><span class="m">' + EUR(r.ttc) + "</span></div>";
       h += '<div class="tl"><span>Livraison</span><span class="m">sur le devis</span></div>';
+      if (moteurActif()) h += '<p class="note">' + (r.ctx.service ? "Avec service : TVA 10 % sur l'ensemble des plats et prestations." : r.ctx.mode === "chaude" ? "Livré chaud : TVA 10 % sur les plats." : "Livré froid : TVA 5,5 % sur les plats.") + "</p>";
       if (S.etape === 0) h += '<button type="button" class="btn btn-pet" id="t-suite">Continuer</button>';
       h += '<p class="note">Estimation indicative. Le devis fait foi.</p>';
     }
@@ -382,6 +419,8 @@
       evenement: { occasion: I.occasion || "", date: I.date || "", heure: I.heure || "", duree: I.duree || "", adresse: I.mode === "Retrait au laboratoire" ? "" : (I.adresse || ""), cp: I.cp || "", ville: I.ville || "", acces: acces, equipements: I.equipements || [] },
       convives: { total: S.convives, groupes: I.groupes.filter(function (x) { return parseInt(x.nb, 10) > 0; }).map(function (x) { return { nb: parseInt(x.nb, 10), regimes: x.regimes || "" }; }) },
       regimes: I.regimes || [], allergies: I.allergies || "", liaison: S.liaison || "",
+      clientType: pro() ? "professionnel" : "particulier",
+      tva: { moteur: moteurActif(), mode: r.ctx.mode, avecService: r.ctx.service, parTaux: r.tva, ht: Math.round(r.ht * 100) / 100 },
       mode: I.mode === "Retrait au laboratoire" ? "retrait" : "livraison",
       options: { installation: ouiNon(I.installation), maintienChaud: ouiNon(I.maintien), reprise: ouiNon(I.reprise), vaisselle: I.vaisselle || "", personnel: I.personnel || "" },
       extras: I.extras || [], message: [I.message || "", I.recontact ? "Recontact par : " + I.recontact : "", I.menu_propose ? "Menu proposé choisi : " + I.menu_propose : ""].filter(Boolean).join("\n"),
@@ -397,7 +436,7 @@
     x.push("Logistique : " + (I.mode || "") + (I.mode !== "Retrait au laboratoire" ? " · " + [I.adresse, I.cp, I.ville].filter(Boolean).join(" ") : "") + " · liaison " + (S.liaison || "?"));
     x.push("Installation " + (I.installation || "?") + " · maintien au chaud " + (I.maintien || "?") + " · reprise " + (I.reprise || "?") + " · vaisselle " + (I.vaisselle || "?") + " · personnel " + (I.personnel || "?"));
     r.L.forEach(function (l) { x.push("- " + (l.service ? l.service.libelle : libPlat(l.p)) + " · " + l.q + (l.lib ? " · " + l.lib : "") + " · " + EUR(l.ht) + " HT"); });
-    x.push("Estimation : " + EUR(r.ht) + " HT · " + EUR(r.ttc) + " TTC");
+    x.push("Estimation : " + EUR(r.ht) + " HT · " + EUR(r.ttc) + " TTC · " + (r.ctx.service ? "avec service" : r.ctx.mode === "chaude" ? "livré chaud" : "livré froid"));
     if (I.message) x.push("Message : " + I.message);
     return x.join("\n");
   }
@@ -439,7 +478,7 @@
   /* ---------- Démarrage ---------- */
   charger().then(function () {
     var m = new URLSearchParams(location.search).get("plat");
-    if (m && S.parId[m]) { var p = S.parId[m], cle = p.plat || p.id; S.panier[cle] = { id: p.id, choix: choixDefaut(p), auto: true, qte: qteDefaut(p) }; S.ordre.push(cle); S.parcours = "composer"; rendre(); vue("composer"); }
+    if (m && S.parId[m]) { var p = S.parId[m], cle = p.plat || p.id; S.panier[cle] = { id: p.id, choix: choixDefaut(p), auto: true, qte: qteDefaut(p) }; S.ordre.push(cle); choisirClient("part"); S.parcours = "composer"; rendre(); vue("composer"); }
   }).catch(function (e) {
     erreurCarte(e && e.ferme ? "La carte en ligne est en pause pour le moment." : "La carte ne se charge pas pour le moment.");
   });
