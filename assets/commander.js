@@ -25,7 +25,7 @@
     document.querySelectorAll("[data-aller]").forEach(function (b) { b.disabled = true; });
   }
   function charger() {
-    var url = ERP ? ERP + "/api/public/carte" : (CFG.CARTE_SECOURS || "../assets/carte-exemple.json");
+    var url = ERP ? ERP + "/api/public/carte" + (CFG.CARTE_VERSION ? "?version=" + encodeURIComponent(CFG.CARTE_VERSION) : "") : (CFG.CARTE_SECOURS || "../assets/carte-exemple.json");
     return fetch(url, { headers: { Accept: "application/json" } }).then(function (r) {
       if (r.status === 503) throw { ferme: true };
       if (!r.ok) throw new Error(r.status);
@@ -418,7 +418,7 @@
       evenement: { occasion: I.occasion || "", date: I.date || "", heure: I.heure || "", duree: I.duree || "", adresse: I.mode === "Retrait au laboratoire" ? "" : (I.adresse || ""), cp: I.cp || "", ville: I.ville || "", acces: acces, equipements: I.equipements || [] },
       convives: { total: S.convives, groupes: I.groupes.filter(function (x) { return parseInt(x.nb, 10) > 0; }).map(function (x) { return { nb: parseInt(x.nb, 10), regimes: x.regimes || "" }; }) },
       regimes: I.regimes || [], allergies: I.allergies || "", liaison: S.liaison || "",
-      clientType: pro() ? "professionnel" : "particulier",
+      clientType: pro() ? "professionnel" : "particulier", carteCle: (S.carte && S.carte.cle) || "",
       tva: { moteur: moteurActif(), mode: r.ctx.mode, avecService: r.ctx.service, parTaux: r.tva, ht: Math.round(r.ht * 100) / 100 },
       mode: I.mode === "Retrait au laboratoire" ? "retrait" : "livraison",
       options: { installation: ouiNon(I.installation), maintienChaud: ouiNon(I.maintien), reprise: ouiNon(I.reprise), vaisselle: I.vaisselle || "", personnel: I.personnel || "" },
@@ -456,7 +456,7 @@
     bt.disabled = true; bt.textContent = "Envoi en cours";
     var d = demande(r);
     if (d.site_web) { fini(); return; }
-    if (!ERP) { setTimeout(fini, 600); return; }
+    if (!ERP || CFG.SIMULER_ENVOI) { setTimeout(fini, 600); return; }
     fetch(ERP + "/api/public/demande", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
       .then(function (x) {
         if (x.status === 200 || x.status === 201) { return copieNetlify(d, r).then(fini); }
@@ -481,4 +481,11 @@
   }).catch(function (e) {
     erreurCarte(e && e.ferme ? "La carte en ligne est en pause pour le moment." : "La carte ne se charge pas pour le moment.");
   });
+})();
+
+(function () {
+  var C = window.SDL_CONFIG || {};
+  if (!C.SIMULER_ENVOI) return;
+  var m = document.querySelector("main") || document.body;
+  m.insertAdjacentHTML("afterbegin", '<p style="margin:0;padding:8px 14px;background:#c9a24d;color:#0f3a40;font-size:13.5px;text-align:center">Version de test : aucune demande n\'est envoyée.</p>');
 })();
