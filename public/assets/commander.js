@@ -61,8 +61,7 @@
   function avecService() {
     if (!nourriture()) return false;
     if (I.personnel && I.personnel !== "Sans personnel") return true;
-    if (I.vaisselle === "Vaisselle en location") return true;
-    return ((S.carte && S.carte.services) || []).some(function (s) { return S.services[s.id] && s.nature === "service"; });
+    return ((S.carte && S.carte.services) || []).some(function (s) { return S.services[s.id] && (s.nature === "personnel" || s.nature === "service"); });
   }
   function ctxTva() { return { service: avecService(), nourriture: nourriture(), mode: S.liaison === "chaude" ? "chaude" : "froide" }; }
   function moteurActif() { return (S.carte.plats || []).some(function (p) { return p.nature; }); }

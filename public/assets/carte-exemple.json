@@ -1113,7 +1113,7 @@
    "unite": "heure",
    "prixHT": 32.0,
    "tva": 20,
-   "nature": "service"
+   "nature": "personnel"
   },
   {
    "id": "location-vaisselle",
@@ -1121,7 +1121,7 @@
    "unite": "personne",
    "prixHT": 1.5,
    "tva": 20,
-   "nature": "service"
+   "nature": "materiel"
   }
  ]
 }
