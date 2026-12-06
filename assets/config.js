@@ -4,7 +4,7 @@
 // et l'envoi est seulement simulé.
 window.SDL_CONFIG = {
   ERP_URL: "",
-  CARTE_VERSION: "nouvelle",
+  CARTE_VERSION: "travail",
   SIMULER_ENVOI: true,
   CARTE_SECOURS: "../assets/carte-exemple.json",
   TELEPHONE: "06 83 55 77 40",
