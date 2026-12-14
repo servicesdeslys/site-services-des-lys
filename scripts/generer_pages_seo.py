@@ -145,32 +145,6 @@ PAGES += [
        ("Livrez-vous dans un gîte à la campagne ?", "Oui, dans les communes autour de Saint-Dizier, avec des frais de déplacement selon la distance."),
        ("Peut-on commander seulement l'apéro ?", "Oui, planches apéro, amuse-bouches et verrines se commandent seuls.")]),
 
- dict(slug="traiteur-ramadan-aid-saint-dizier", nav="Ramadan et Aïd", surtitre="Fêtes religieuses",
-  title="Traiteur Ramadan et Aïd à Saint-Dizier · Repas de fête · Services des Lys",
-  desc="Traiteur pour repas de Ramadan (iftar) et d'Aïd à Saint-Dizier et alentours : plats chauds, agneau, volaille, buffet. Devis gratuit, vos exigences sur la demande.",
-  h1="Traiteur Ramadan et Aïd à Saint-Dizier",
-  chapeau="Pour un iftar en famille ou entre collègues, ou pour le repas de l'Aïd, je prépare des plats livrés à l'heure que vous indiquez.",
-  sections=[
-   ("Des plats à partager", li(["Volaille : carri poulet ou colombo de poulet, 11 € par personne", "Agneau : navarin d'agneau (12 €) ou gigot d'agneau en buffet froid (8 €)", "Poisson : saumon en bellevue ou saumon fumé en buffet froid, 9 €", "Garnitures à 2 € et desserts à 3 €"])),
-   ("Livraison à l'heure de la rupture du jeûne", "<p>Indiquez l'heure souhaitée sur la demande de devis : je prévois la livraison pour que le repas arrive prêt à servir. Pour les grands groupes, le menu se compose à partir de 10 personnes.</p>"),
-   ("Vos exigences alimentaires", "<p>Précisez sur la demande ce que votre repas doit respecter. Je vous réponds sur ce que je peux faire pour votre événement avant toute confirmation. La liste des allergènes de chaque plat est disponible sur simple demande.</p>")],
-  faq=[("Pouvez-vous livrer pour l'heure de l'iftar ?", "Oui, je fixe l'heure de livraison avec vous au moment du devis."),
-       ("Quels plats sans porc proposez-vous ?", "La volaille, l'agneau et le poisson de la carte : carri poulet, colombo, navarin d'agneau, gigot d'agneau, saumon en bellevue."),
-       ("Faites-vous des repas pour une association ou une mosquée ?", "Oui, je fais des devis pour les associations. Indiquez le nombre de convives et la date.")]),
-
- dict(slug="traiteur-bar-mitsva-saint-dizier", nav="Bar-mitsva et fêtes familiales", surtitre="Fêtes familiales",
-  title="Traiteur bar-mitsva à Saint-Dizier · Repas de fête · Services des Lys",
-  desc="Traiteur pour bar-mitsva à Saint-Dizier et alentours : cocktail, buffet froid, plats chauds, desserts. Précisez vos exigences sur la demande de devis.",
-  h1="Traiteur bar-mitsva à Saint-Dizier",
-  chapeau="Pour une bar-mitsva ou une bat-mitsva, je compose avec vous le cocktail et le repas, livrés à votre salle ou à votre domicile.",
-  sections=[
-   ("Un repas en plusieurs temps", li(["Cocktail : amuse-bouches à 1,50 € la pièce, verrines à 2 €, planches apéro", "Repas : buffet froid (saumon en bellevue, rosbif, blanc de poulet rôti) ou plat chaud", "Fromages à 2,20 € et desserts à 3 € par personne"])),
-   ("Vos exigences alimentaires", "<p>Si votre fête suit des règles alimentaires précises, indiquez-les sur la demande de devis. Je vous dis ensuite ce que je peux ou ne peux pas faire pour votre événement, avant toute confirmation.</p>"),
-   ("Livraison et service", "<p>Je livre à Saint-Dizier et dans les communes alentour. Un service du buffet et un débarrassage peuvent être ajoutés en option.</p>")],
-  faq=[("Pour combien d'invités ?", "Les formules démarrent à 10 personnes, sans limite haute. Le configurateur donne une estimation en direct."),
-       ("Pouvez-vous respecter des règles alimentaires religieuses ?", "Indiquez-les sur la demande. Je vous réponds au cas par cas sur ce que je peux garantir."),
-       ("Le prix inclut-il le service ?", "Non, le service du buffet et le débarrassage sont des options ajoutées au devis.")]),
-
  dict(slug="traiteur-confirmation-profession-de-foi-saint-dizier", nav="Confirmation et profession de foi", surtitre="Fêtes religieuses",
   title="Traiteur confirmation et profession de foi à Saint-Dizier · Services des Lys",
   desc="Traiteur pour confirmation, profession de foi et fête religieuse à Saint-Dizier : buffet, plats chauds, desserts, livrés ou servis sur place. Devis gratuit.",
