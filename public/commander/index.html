@@ -27,7 +27,7 @@
   <input type="hidden" name="form-name" value="devis">
   <input name="bot-field">
   <input name="nom"><input name="telephone"><input name="email"><input name="type_client"><input name="societe">
-  <input name="occasion"><input name="date"><input name="convives"><input name="ville"><input name="estimation_ttc">
+  <input name="occasion"><input name="date"><input name="convives"><input name="ville"><input name="estimation_ttc"><input name="budget"><input name="envoi_rapide">
   <textarea name="resume"></textarea><textarea name="details"></textarea>
 </form>
 
@@ -52,10 +52,17 @@
   <section class="ecran entree" id="v-qui">
     <div class="entree-in">
       <p class="sur">Votre buffet, votre réception</p>
-      <h1 class="q">Vous commandez en tant que&nbsp;?</h1>
-      <div class="deux">
-        <button type="button" class="grand" data-client="part"><b>Particulier</b><span>Les prix sont affichés TTC.</span></button>
-        <button type="button" class="grand" data-client="pro"><b>Professionnel</b><span>Entreprise, association ou collectivité. Les prix sont affichés HT.</span></button>
+      <h1 class="q">Pour commencer</h1>
+      <div class="qui">
+        <div class="f"><span class="lab">Vous êtes</span><div class="pil"><button type="button" data-qui="part" aria-pressed="true">Particulier</button><button type="button" data-qui="pro" aria-pressed="false">Professionnel</button></div></div>
+        <div class="f"><label for="q-nom">Nom et prénom *</label><input id="q-nom" type="text" autocomplete="name"></div>
+        <div class="f"><label for="q-tel">Téléphone *</label><input id="q-tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="f"><label for="q-mail">E-mail *</label><input id="q-mail" type="email" autocomplete="email"></div>
+        <div class="f plein"><span class="lab">Budget par personne <button type="button" class="i" data-info="budget" aria-expanded="false" aria-label="Plus d'informations">i</button></span><p class="infobulle" id="inf-budget" hidden></p><div class="pil"><button type="button" data-qbud="bas" aria-pressed="false">Moins de 15 €</button><button type="button" data-qbud="moyen" aria-pressed="false">15 à 25 €</button><button type="button" data-qbud="haut" aria-pressed="false">Plus de 25 €</button><button type="button" data-qbud="nsp" aria-pressed="false">Je ne sais pas</button></div></div>
+        <label class="cgv plein"><input type="checkbox" id="q-cgv"> <span>J'ai lu et j'accepte les <a href="../cgv.html" target="_blank" rel="noopener">conditions générales de vente</a>. *</span></label>
+        <p class="erreur" id="q-err" role="alert" hidden></p>
+        <button type="button" class="btn btn-ter" id="q-go">Continuer</button>
+        <p class="note">Vos informations servent uniquement à établir votre devis. Détails dans les <a href="../mentions-legales.html" target="_blank" rel="noopener">mentions légales</a>.</p>
       </div>
     </div>
   </section>
