@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+# Génère les pages "par événement" à partir de la page ville de Joinville (gabarit) et met à jour
+# la navigation, le sitemap et llms.txt. À relancer après toute modification de ce fichier.
+import re, json, os, datetime
+RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
+SITE = "https://servicesdeslys.fr"
+AUJ = datetime.date.today().isoformat()
+MENTION = "Prix toutes taxes comprises, valables pour 2026."
+CTA = '<p>Composez votre devis sur <a href="../commander/">le configurateur</a> ou appelez le <a href="tel:+33683557740">06 83 55 77 40</a>. Je vérifie ma disponibilité et je vous recontacte rapidement.</p>'
+
+def li(items): return '<ul class="offre">' + "".join('<li><svg class="ico" viewBox="0 0 24 24"><use href="#i-lys"/></svg> ' + i + "</li>" for i in items) + "</ul>"
+
+PAGES = [
+ dict(slug="traiteur-anniversaire-saint-dizier", nav="Anniversaire et repas de famille", surtitre="Particuliers",
+  title="Traiteur anniversaire à Saint-Dizier · Repas de famille · Services des Lys",
+  desc="Traiteur pour anniversaire et repas de famille à Saint-Dizier : planches apéro, buffet froid, plats chauds et menu créole. Devis gratuit en ligne.",
+  h1="Traiteur anniversaire et repas de famille à Saint-Dizier",
+  chapeau="Pour un anniversaire, un repas de famille ou une fête entre amis, je prépare le repas dans mon laboratoire de Saint-Dizier et je le livre ou je le sers sur place.",
+  sections=[
+   ("Une formule pour chaque taille de fête", "<p>Pour une petite tablée, une planche apéro de charcuteries et fromages sert de 4 à 6 personnes (19,50 €), de 8 à 10 personnes (34,50 €) ou de 12 à 15 personnes (49,50 €).</p><p>Pour un repas complet, le menu créole est à 20 € par personne à partir de 10 personnes, et le Buffet Élégance démarre à 17 € par personne.</p>"),
+   ("Un exemple de budget", "<p>Pour 30 invités, un Buffet Élégance au format M revient à 510 € toutes taxes comprises, soit 17 € par personne, hors frais de déplacement. Vous pouvez ajouter un plat chaud pour 5 € de plus par personne.</p>"),
+   ("Des plats pour tous les goûts", li(["Cuisine française : blanquette de veau, bœuf bourguignon, tartiflette, lasagne", "Spécialités créoles : carri poulet, colombo de poulet, rougail saucisse, accras", "Desserts maison : gâteau de patate douce, mousse au chocolat, crème brûlée"]) + "")],
+  faq=[("Combien coûte un buffet d'anniversaire ?", "Le Buffet Élégance démarre à 17 € par personne, le menu créole est à 20 € par personne, à partir de 10 personnes. Le devis précise les frais de déplacement selon la distance."),
+       ("Livrez-vous en dehors de Saint-Dizier ?", "Oui, je livre à Joinville, Bar-le-Duc, Vitry-le-François, Brienne-le-Château, Montier-en-Der et dans les communes alentour."),
+       ("Pouvez-vous gérer les allergies ?", "La liste des allergènes de chaque plat est disponible sur simple demande. Indiquez-moi vos contraintes dans la demande de devis.")]),
+
+ dict(slug="traiteur-bapteme-communion-saint-dizier", nav="Baptême et communion", surtitre="Particuliers",
+  title="Traiteur baptême et communion à Saint-Dizier · Services des Lys",
+  desc="Traiteur pour baptême et communion à Saint-Dizier et alentours : cocktail, buffet froid, plats chauds et desserts, livrés ou servis sur place. Devis gratuit.",
+  h1="Traiteur baptême et communion à Saint-Dizier",
+  chapeau="Pour un baptême ou une communion, je compose avec vous un repas qui se prépare sans stress : cocktail, buffet ou plat chaud, livré prêt à servir ou servi sur place.",
+  sections=[
+   ("Un repas en trois temps", li(["L'apéritif : plateaux d'amuse-bouches de 6, 12 ou 16 pièces (de 8,50 € à 20 €) ou amuse-bouches et verrines à la pièce", "Le repas : buffet froid avec magret de canard, saumon en bellevue ou rosbif, ou plat chaud comme la blanquette de veau ou le navarin d'agneau", "Le dessert : un dessert maison par personne à 3 €, plateau de fromages à 2,20 €"])),
+   ("Livré chaud ou livré froid", "<p>Vous choisissez : le plat est livré chaud et prêt à servir, ou livré froid pour que vous le réchauffiez sur place. Pour garder les plats chauds à bonne température pendant la réception, je peux prêter du matériel de maintien au chaud, repris après la fête.</p>"),
+   ("Vaisselle et service", "<p>Selon votre réception, je propose de la vaisselle jetable ou de la vaisselle en location. Un membre de l'équipe peut assurer le service du buffet et le débarrassage.</p>")],
+  faq=[("Peut-on commander pour une trentaine d'invités ?", "Oui. Le menu créole, le Buffet Élégance et les plateaux-repas démarrent à partir de 10 personnes, sans limite haute. Le configurateur donne l'estimation en direct."),
+       ("Qui sert le repas ?", "Vous pouvez choisir un buffet livré que vos invités se servent, ou ajouter un service du buffet et le débarrassage. L'option se coche sur la demande de devis."),
+       ("Les prix sont-ils TTC ?", "Oui, tous les prix de la carte sont affichés toutes taxes comprises pour les particuliers, valables pour 2026.")]),
+
+ dict(slug="cocktail-dinatoire-saint-dizier", nav="Cocktail et apéritif dînatoire", surtitre="Réceptions",
+  title="Cocktail dînatoire et apéritif à Saint-Dizier · Services des Lys, traiteur",
+  desc="Cocktail dînatoire à Saint-Dizier : amuse-bouches à 1,50 € la pièce, verrines à 2 €, planches apéro et accras. Livraison ou service sur place. Devis gratuit.",
+  h1="Cocktail dînatoire et apéritif à Saint-Dizier",
+  chapeau="Amuse-bouches, verrines, planches apéro et spécialités créoles pour un cocktail debout ou un apéritif qui tient lieu de repas.",
+  sections=[
+   ("Amuse-bouches à la pièce", "<p>L'amuse-bouche est à 1,50 € la pièce. Le choix va des canapés (foie gras, saumon, houmous) aux navettes (magret et chèvre, chorizo, jambon), en passant par les mini quiches, les mini pizzas, les brochettes et les wraps. Côté créole, il y a les accras et le boudin créole.</p>"),
+   ("Verrines et plateaux", "<p>Les verrines sont à 2 € la pièce : crabe avocat, concombre et saumon fumé, artichaut et jambon cru, œuf mimosa, lentille au lard et d'autres. Les plateaux d'amuse-bouches de 6, 12 ou 16 pièces vont de 8,50 € à 20 €.</p>"),
+   ("Combien en prévoir ?", "<p>Pour un cocktail dînatoire qui remplace le repas, comptez une dizaine de pièces par personne en mélangeant salé et verrines. Pour un apéritif avant un repas, quatre à six pièces suffisent. Le configurateur calcule l'estimation au fil de vos choix.</p>")],
+  faq=[("Quel budget pour un cocktail ?", "À 1,50 € l'amuse-bouche et 2 € la verrine, dix pièces par personne se situent entre 15 € et 20 € environ, hors frais de déplacement."),
+       ("Livrez-vous le cocktail prêt à servir ?", "Oui, livré à Saint-Dizier et dans les communes autour, ou servi sur place. Les frais de déplacement figurent sur le devis."),
+       ("Proposez-vous des boissons ?", "Pas directement. Je travaille avec des partenaires pour les vins et boissons, les fleurs et la décoration, que vous pouvez cocher sur la demande.")]),
+
+ dict(slug="buffet-froid-saint-dizier", nav="Buffet froid livré", surtitre="Réceptions",
+  title="Buffet froid livré à Saint-Dizier · Services des Lys, traiteur",
+  desc="Buffet froid à Saint-Dizier : crudités, salades composées, charcuterie, magret, saumon en bellevue, rosbif, fromages et desserts. Livré ou servi sur place.",
+  h1="Buffet froid livré à Saint-Dizier",
+  chapeau="Un buffet froid complet, du cocktail au dessert, préparé dans mon laboratoire de Saint-Dizier et livré à l'heure convenue.",
+  sections=[
+   ("Les entrées et salades", "<p>Crudités à 2 € les 200 g (achard de légumes, coleslaw, céleri rémoulade, carottes râpées), salades composées à 3 € les 250 g (océane, tahitienne, piémontaise, taboulé) et charcuterie à 3 € par personne (jambon sec, coppa, rosette, rillette, terrine).</p>"),
+   ("Les pièces froides", li(["Magret de canard, saumon en bellevue, saumon fumé, rosbif : 9 € les 150 g par personne", "Gigot d'agneau, filet mignon, blanc de poulet rôti : 8 €", "Terrine de poisson, rôti de porc : 6 €"])),
+   ("Fromages et desserts", "<p>Plateau de fromages à 2,20 € par personne (comté, brie, chèvre, munster, chaource et d'autres) et desserts à 3 € : crème brûlée, panna cotta, tarte aux pommes, île flottante, salade de fruits.</p>"),
+   ("Le Buffet Élégance, clé en main", "<p>Si vous préférez une formule, le Buffet Élégance démarre à 17 € par personne (format M) et monte à 29,50 € (format L, avec plateau de fromages et dessert). À partir de 10 personnes.</p>")],
+  faq=[("Quelle quantité de viande par personne ?", "Les pièces froides sont comptées 150 g par personne. Le configurateur ajuste les quantités à votre nombre d'invités."),
+       ("Le buffet froid se réchauffe-t-il ?", "Non, il se sert tel quel. Pour du chaud, ajoutez un plat chaud à partir de 9 € par personne."),
+       ("Livrez-vous à la maison ou en salle ?", "Dans les deux cas, à Saint-Dizier et dans les communes alentour. Précisez l'accès et les équipements disponibles (réfrigérateur, tables) sur la demande.")]),
+
+ dict(slug="plats-chauds-livres-saint-dizier", nav="Plats chauds livrés", surtitre="Réceptions",
+  title="Plats chauds livrés à Saint-Dizier · Choucroute, colombo, carri · Services des Lys",
+  desc="Plats chauds livrés à Saint-Dizier dès 9 € par personne : choucroute, navarin, blanquette, carri poulet, colombo, lasagne. Maintien au chaud possible.",
+  h1="Plats chauds livrés à Saint-Dizier",
+  chapeau="Des plats mijotés maison, livrés chauds et prêts à servir pour vos repas de famille, de fête ou d'association.",
+  sections=[
+   ("La carte des plats chauds", "<p>Prix par personne :</p>" + li(["Choucroute garnie (knacks, saucisses fumées, palette et poitrine de porc) : 12,50 €", "Navarin d'agneau, blanquette de veau, langue de bœuf sauce piquante : 12 €", "Rougail saucisse avec riz et haricots rouges : 12 €", "Bœuf bourguignon, carri poulet, colombo de poulet : 11 €", "Chili con carne : 10 €", "Lasagne, tartiflette, hachis parmentier (400 g) : de 9 € à 10 €"])),
+   ("Les garnitures", "<p>Gratin dauphinois, gratin de chouchou, purée, riz, pâtes, pommes de terre grenaille ou salade verte : 2 € les 150 g.</p>"),
+   ("Garder le plat chaud", "<p>Je livre chaud et prêt à servir. Pour que le plat reste à bonne température pendant la réception, je peux prêter du matériel de maintien au chaud et venir le reprendre ensuite. Vous pouvez aussi opter pour une livraison froide à réchauffer sur place.</p>")],
+  faq=[("Combien coûte un plat chaud par personne ?", "De 9 € pour une tartiflette à 12,50 € pour la choucroute garnie, plus 2 € de garniture. Prix TTC pour 2026."),
+       ("Y a-t-il un minimum de convives ?", "Les formules (menu créole, Buffet Élégance, plateaux-repas) démarrent à 10 personnes. Pour les plats à la carte, indiquez votre nombre de convives sur le devis."),
+       ("Les plats créoles sont-ils pimentés ?", "Le rougail saucisse est servi avec du riz et des haricots rouges. Précisez vos préférences sur la demande de devis.")]),
+
+ dict(slug="traiteur-seminaire-saint-dizier", nav="Séminaire et réunion", surtitre="Professionnels",
+  title="Traiteur séminaire et réunion à Saint-Dizier · Services des Lys",
+  desc="Traiteur pour séminaire, réunion et formation à Saint-Dizier : plateaux-repas dès 13,50 €, buffets et cocktails livrés ou servis sur place. Devis gratuit.",
+  h1="Traiteur séminaire et réunion à Saint-Dizier",
+  chapeau="Un repas livré à l'heure pour vos séminaires, formations et réunions : plateaux-repas individuels ou buffet partagé.",
+  sections=[
+   ("Plateaux-repas individuels", "<p>Livrés à Saint-Dizier à partir de 10 plateaux, prêts à ouvrir :</p>" + li(["Confort, 18,50 € : entrée, plat, fromage, dessert et eau", "Essentiel, 15,50 € : entrée, plat et dessert", "Express, 13,50 € : plat et dessert"])),
+   ("Un buffet partagé", "<p>Pour un séminaire plus long ou un déjeuner d'équipe, le Buffet Élégance se partage à table : dès 17 € par personne, à partir de 10 personnes, avec plat chaud en option pour 5 € de plus.</p>"),
+   ("Facturation professionnelle", "<p>Pour les professionnels, le configurateur affiche les prix hors taxes. Indiquez votre effectif et votre date, je vérifie ma disponibilité et je vous envoie le devis.</p>")],
+  faq=[("Livrez-vous les plateaux-repas hors de Saint-Dizier ?", "Les plateaux-repas livrés aux entreprises sont réservés à Saint-Dizier. Pour les communes alentour, le buffet est livré avec des frais de déplacement indiqués sur le devis."),
+       ("À partir de combien de plateaux ?", "À partir de 10 plateaux-repas."),
+       ("Les prix sont-ils HT ?", "Oui, le configurateur affiche les prix hors taxes pour les professionnels. Les prix de la carte sont TTC.")]),
+
+ dict(slug="traiteur-inauguration-saint-dizier", nav="Inauguration et cocktail d'entreprise", surtitre="Professionnels",
+  title="Traiteur inauguration et cocktail d'entreprise à Saint-Dizier · Services des Lys",
+  desc="Traiteur pour inauguration, vœux et cocktail d'entreprise à Saint-Dizier : amuse-bouches, verrines, planches apéro, livrés ou servis sur place.",
+  h1="Traiteur inauguration et cocktail d'entreprise à Saint-Dizier",
+  chapeau="Une inauguration, une cérémonie de vœux ou un pot de départ se réussit avec un cocktail soigné, livré prêt à servir.",
+  sections=[
+   ("Un cocktail qui se voit", "<p>Amuse-bouches froids et chauds à 1,50 € la pièce, verrines à 2 €, planches apéro de 4 à 15 personnes (de 19,50 € à 49,50 €) et accras ou boudin créole pour une touche d'Outre-Mer.</p>"),
+   ("Livré ou servi sur place", "<p>Je livre à Saint-Dizier et dans les communes alentour, ou je sers sur place avec un membre de l'équipe pour le service du buffet et le débarrassage. Installation du buffet, vaisselle jetable ou vaisselle en location, reprise du matériel : tout se règle sur la demande de devis.</p>"),
+   ("Le détail d'un devis", "<p>Pour 50 invités avec 8 pièces chacun, comptez 400 pièces. Au tarif de 1,50 € l'amuse-bouche, cela donne 600 € toutes taxes comprises hors frais de déplacement. Le configurateur affiche l'estimation en direct.</p>")],
+  faq=[("Pouvez-vous prévoir du personnel ?", "Oui, en option : service du buffet, ou service et débarrassage. Il se coche sur la demande de devis."),
+       ("Fournissez-vous les boissons et la décoration ?", "Je travaille avec des partenaires pour les vins et boissons, les fleurs et la décoration. Cochez ce qui vous intéresse et je vous recontacte."),
+       ("Délai pour réserver ?", "Je vérifie ma disponibilité dès la réception de votre demande. Plus la date est connue tôt, plus c'est simple.")]),
+
+ dict(slug="traiteur-association-saint-dizier", nav="Associations et collectivités", surtitre="Associations et collectivités",
+  title="Traiteur association, mairie et collectivité à Saint-Dizier · Services des Lys",
+  desc="Traiteur pour fêtes d'association, mairies et collectivités autour de Saint-Dizier : buffets, plats chauds, cocktails. Devis gratuit en ligne.",
+  h1="Traiteur pour associations et collectivités à Saint-Dizier",
+  chapeau="Assemblée générale, repas de quartier, fête d'association ou cérémonie de la commune : je prépare le repas et je le livre.",
+  sections=[
+   ("Des repas pour de grandes tablées", "<p>Les plats chauds se commandent à la carte, de 9 € à 12,50 € par personne (choucroute, navarin, carri poulet, lasagne), avec des garnitures à 2 €. Les buffets partent de 17 € par personne à partir de 10 personnes.</p>"),
+   ("Un cocktail pour l'assemblée générale", "<p>Planches apéro, plateaux d'amuse-bouches de 6 à 16 pièces et verrines pour accueillir les participants. Livraison ou service sur place.</p>"),
+   ("Devis pour structures publiques", "<p>Pour une mairie, une communauté de communes ou une association, indiquez votre nombre de convives et votre date : je vous réponds avec un devis détaillé. Les frais de déplacement sont indiqués selon la distance.</p>")],
+  faq=[("Établissez-vous des devis pour les collectivités ?", "Oui. Le configurateur envoie une demande que j'étudie, puis je vous adresse un devis détaillé."),
+       ("Livrez-vous dans les communes autour de Saint-Dizier ?", "Oui, à Joinville, Montier-en-Der, Brienne-le-Château, Vitry-le-François, Bar-le-Duc et dans les communes proches."),
+       ("Pouvez-vous servir sur place ?", "Oui, avec un membre de l'équipe pour le service du buffet et le débarrassage, en option.")]),
+
+ dict(slug="traiteur-haute-marne", nav="Traiteur en Haute-Marne", surtitre="Zone de livraison",
+  title="Traiteur en Haute-Marne et alentours · Services des Lys, Saint-Dizier",
+  desc="Traiteur basé à Saint-Dizier (Haute-Marne) : livraison à Joinville, Montier-en-Der, Bar-le-Duc, Vitry-le-François et Brienne-le-Château. Cuisine française et créole.",
+  h1="Traiteur en Haute-Marne et alentours",
+  chapeau="Services des Lys prépare ses buffets, cocktails et plats chauds à Saint-Dizier et livre dans le nord de la Haute-Marne et les départements voisins.",
+  sections=[
+   ("Où je livre", "<p>Je livre dans un rayon autour de Saint-Dizier :</p>" + li(['<a href="../traiteur-joinville/">Joinville</a> et <a href="../traiteur-montier-en-der/">Montier-en-Der</a>, en Haute-Marne', '<a href="../traiteur-bar-le-duc/">Bar-le-Duc</a>, dans la Meuse', '<a href="../traiteur-vitry-le-francois/">Vitry-le-François</a>, dans la Marne', '<a href="../traiteur-brienne-le-chateau/">Brienne-le-Château</a>, dans l\'Aube']) + "<p>Les frais de déplacement dépendent de la distance et figurent sur le devis.</p>"),
+   ("Une cuisine française et créole", "<p>La carte réunit des plats français (choucroute, blanquette, bœuf bourguignon, buffets froids) et des spécialités créoles (accras, carri poulet, colombo, rougail saucisse, gâteau de patate douce).</p>"),
+   ("Pour qui", "<p>Particuliers pour anniversaires, baptêmes, communions et mariages. Professionnels et associations pour séminaires, inaugurations et fêtes. Découvrez les pages <a href=\"../traiteur-anniversaire-saint-dizier/\">anniversaire</a>, <a href=\"../traiteur-seminaire-saint-dizier/\">séminaire</a> et <a href=\"../traiteur-inauguration-saint-dizier/\">inauguration</a>.</p>")],
+  faq=[("Où se trouve votre laboratoire ?", "À Saint-Dizier, en Haute-Marne. Je livre ensuite les réceptions dans les villes autour."),
+       ("Livrez-vous jusqu'à Bar-le-Duc ou Vitry-le-François ?", "Oui. Bar-le-Duc, Vitry-le-François et Brienne-le-Château font partie de mes zones de livraison, avec des frais de déplacement selon la distance."),
+       ("Comment obtenir un devis ?", "Sur le configurateur en ligne, par téléphone au 06 83 55 77 40 ou par e-mail à servicesdeslys@gmail.com.")]),
+]
+
+modele = open(os.path.join(RACINE, "traiteur-joinville", "index.html"), encoding="utf-8").read()
+
+def lien_prestations():
+    base = [("menu-creole-saint-dizier", "Menu créole"), ("buffet-reception-saint-dizier", "Buffet de réception"), ("repas-entreprise-saint-dizier", "Repas d'entreprise"), ("traiteur-mariage-saint-dizier", "Traiteur mariage")]
+    return base + [(p["slug"], p["nav"]) for p in PAGES]
+
+def nav_prestations(prefixe):
+    liens = " · ".join('<a href="%s%s/">%s</a>' % (prefixe, s, n) for s, n in lien_prestations())
+    return '<nav class="zones prestations" aria-label="Nos prestations"><p class="surtitre">Nos prestations</p><p>' + liens + "</p></nav>"
+
+def echapper(t): return t.replace("&", "&amp;").replace('"', "&quot;")
+
+for p in PAGES:
+    url = "%s/%s/" % (SITE, p["slug"])
+    h = modele
+    h = re.sub(r"<title>.*?</title>", "<title>" + p["title"] + "</title>", h, count=1)
+    h = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + echapper(p["desc"]) + m.group(2), h, count=1)
+    h = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), h, count=1)
+    h = re.sub(r'(<meta property="og:title" content=")[^"]*(")', lambda m: m.group(1) + echapper(p["title"]) + m.group(2), h, count=1)
+    h = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + echapper(p["desc"]) + m.group(2), h, count=1)
+    h = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), h, count=1)
+    graphe = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url + "#page", "name": p["title"], "url": url, "description": p["desc"], "about": {"@id": SITE + "/#entreprise"}, "inLanguage": "fr-FR", "isPartOf": {"@id": SITE + "/#site"}},
+        {"@type": "Service", "name": p["h1"], "serviceType": "Traiteur", "provider": {"@id": SITE + "/#entreprise"}, "areaServed": [{"@type": "City", "name": v} for v in ["Saint-Dizier", "Joinville", "Montier-en-Der", "Bar-le-Duc", "Vitry-le-François", "Brienne-le-Château"]], "url": url},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]},
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": p["h1"], "item": url}]}]}
+    h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(graphe, ensure_ascii=False) + "</script>", h, count=1, flags=re.S)
+    corps = '<main class="enveloppe ville">\n  <div class="titre-section" style="margin-top:2.4rem">\n    <p class="surtitre">%s · Services des Lys</p>\n    <h1>%s</h1>\n    <span class="filet"></span>\n  </div>\n  <p class="chapeau">%s</p>\n' % (p["surtitre"], p["h1"], p["chapeau"])
+    for t, c in p["sections"]:
+        corps += "  <section>\n    <h2>%s</h2>\n    %s\n  </section>\n" % (t, c)
+    corps += "  <section>\n    <h2>Questions fréquentes</h2>\n" + "".join("    <h3>%s</h3>\n    <p>%s</p>\n" % (q, a) for q, a in p["faq"]) + "  </section>\n  <section>\n    <h2>Votre devis</h2>\n    " + CTA + "\n    <p>" + MENTION + "</p>\n  </section>\n</main>"
+    h = re.sub(r'<main class="enveloppe ville">.*?</main>', lambda m: corps, h, count=1, flags=re.S)
+    h = re.sub(r'<nav class="zones prestations".*?</nav>', lambda m: nav_prestations("../"), h, count=1, flags=re.S)
+    h = h.replace(' aria-current="page"', "")
+    os.makedirs(os.path.join(RACINE, p["slug"]), exist_ok=True)
+    open(os.path.join(RACINE, p["slug"], "index.html"), "w", encoding="utf-8").write(h)
+
+# navigation "Nos prestations" sur les pages existantes
+existantes = ["index.html", "carte/index.html", "menu-creole-saint-dizier/index.html", "buffet-reception-saint-dizier/index.html", "repas-entreprise-saint-dizier/index.html", "traiteur-mariage-saint-dizier/index.html", "traiteur-bar-le-duc/index.html", "traiteur-vitry-le-francois/index.html", "traiteur-joinville/index.html", "traiteur-montier-en-der/index.html", "traiteur-brienne-le-chateau/index.html"]
+for f in existantes:
+    chemin = os.path.join(RACINE, f)
+    t = open(chemin, encoding="utf-8").read()
+    prefixe = "" if f == "index.html" else "../"
+    t2, n = re.subn(r'<nav class="zones prestations".*?</nav>', lambda m: nav_prestations(prefixe), t, count=1, flags=re.S)
+    if n: open(chemin, "w", encoding="utf-8").write(t2)
+
+# sitemap
+urls = ["/", "/carte/", "/commander/", "/menu-creole-saint-dizier/", "/buffet-reception-saint-dizier/", "/repas-entreprise-saint-dizier/", "/traiteur-mariage-saint-dizier/"] + ["/%s/" % p["slug"] for p in PAGES] + ["/traiteur-bar-le-duc/", "/traiteur-vitry-le-francois/", "/traiteur-joinville/", "/traiteur-montier-en-der/", "/traiteur-brienne-le-chateau/"]
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join("<url>\n<loc>%s%s</loc>\n<lastmod>%s</lastmod>\n</url>\n" % (SITE, u, AUJ) for u in urls) + "</urlset>\n"
+open(os.path.join(RACINE, "sitemap.xml"), "w", encoding="utf-8").write(sm)
+print(len(PAGES), "pages générées,", len(urls), "URL dans le sitemap")
