@@ -130,6 +130,139 @@ PAGES = [
        ("Comment obtenir un devis ?", "Sur le configurateur en ligne, par téléphone au 06 83 55 77 40 ou par e-mail à servicesdeslys@gmail.com.")]),
 ]
 
+
+PAGES += [
+ dict(slug="traiteur-evg-evjf-saint-dizier", nav="EVG et EVJF", surtitre="Fêtes entre amis",
+  title="Traiteur EVG et EVJF à Saint-Dizier · Services des Lys",
+  desc="Traiteur pour EVG et EVJF autour de Saint-Dizier : planches apéro, amuse-bouches, plats chauds livrés au gîte ou à la salle. Devis gratuit en ligne.",
+  h1="Traiteur EVG et EVJF à Saint-Dizier",
+  chapeau="Un week-end entre amis dans un gîte ou une salle : je livre l'apéro et le repas, vous profitez de la fête.",
+  sections=[
+   ("L'apéro qui lance la soirée", "<p>Les planches de charcuteries et fromages servent de 4 à 15 personnes : 49,50 € la planche pour 12 à 15 personnes. Les plateaux d'amuse-bouches de 6, 12 ou 16 pièces vont de 8,50 € à 20 €.</p>"),
+   ("Le repas du groupe", li(["Chili con carne, lasagne, tartiflette ou hachis parmentier : de 9 € à 10 € par personne", "Carri poulet ou colombo de poulet : 11 € par personne", "Garnitures à 2 € les 150 g et dessert à 3 €"]) + "<p>Les plats sont livrés prêts à servir, sans cuisine à gérer pendant le week-end.</p>"),
+   ("Livraison sur le lieu de la fête", "<p>Je livre à Saint-Dizier et dans les communes alentour, gîtes et salles compris. Indiquez l'adresse et l'heure sur la demande de devis, les frais de déplacement y figurent.</p>")],
+  faq=[("À partir de combien de personnes ?", "Les formules démarrent à 10 personnes. Pour les planches apéro et les plats à la carte, indiquez simplement votre nombre de convives."),
+       ("Livrez-vous dans un gîte à la campagne ?", "Oui, dans les communes autour de Saint-Dizier, avec des frais de déplacement selon la distance."),
+       ("Peut-on commander seulement l'apéro ?", "Oui, planches apéro, amuse-bouches et verrines se commandent seuls.")]),
+
+ dict(slug="traiteur-ramadan-aid-saint-dizier", nav="Ramadan et Aïd", surtitre="Fêtes religieuses",
+  title="Traiteur Ramadan et Aïd à Saint-Dizier · Repas de fête · Services des Lys",
+  desc="Traiteur pour repas de Ramadan (iftar) et d'Aïd à Saint-Dizier et alentours : plats chauds, agneau, volaille, buffet. Devis gratuit, vos exigences sur la demande.",
+  h1="Traiteur Ramadan et Aïd à Saint-Dizier",
+  chapeau="Pour un iftar en famille ou entre collègues, ou pour le repas de l'Aïd, je prépare des plats livrés à l'heure que vous indiquez.",
+  sections=[
+   ("Des plats à partager", li(["Volaille : carri poulet ou colombo de poulet, 11 € par personne", "Agneau : navarin d'agneau (12 €) ou gigot d'agneau en buffet froid (8 €)", "Poisson : saumon en bellevue ou saumon fumé en buffet froid, 9 €", "Garnitures à 2 € et desserts à 3 €"])),
+   ("Livraison à l'heure de la rupture du jeûne", "<p>Indiquez l'heure souhaitée sur la demande de devis : je prévois la livraison pour que le repas arrive prêt à servir. Pour les grands groupes, le menu se compose à partir de 10 personnes.</p>"),
+   ("Vos exigences alimentaires", "<p>Précisez sur la demande ce que votre repas doit respecter. Je vous réponds sur ce que je peux faire pour votre événement avant toute confirmation. La liste des allergènes de chaque plat est disponible sur simple demande.</p>")],
+  faq=[("Pouvez-vous livrer pour l'heure de l'iftar ?", "Oui, je fixe l'heure de livraison avec vous au moment du devis."),
+       ("Quels plats sans porc proposez-vous ?", "La volaille, l'agneau et le poisson de la carte : carri poulet, colombo, navarin d'agneau, gigot d'agneau, saumon en bellevue."),
+       ("Faites-vous des repas pour une association ou une mosquée ?", "Oui, je fais des devis pour les associations. Indiquez le nombre de convives et la date.")]),
+
+ dict(slug="traiteur-bar-mitsva-saint-dizier", nav="Bar-mitsva et fêtes familiales", surtitre="Fêtes familiales",
+  title="Traiteur bar-mitsva à Saint-Dizier · Repas de fête · Services des Lys",
+  desc="Traiteur pour bar-mitsva à Saint-Dizier et alentours : cocktail, buffet froid, plats chauds, desserts. Précisez vos exigences sur la demande de devis.",
+  h1="Traiteur bar-mitsva à Saint-Dizier",
+  chapeau="Pour une bar-mitsva ou une bat-mitsva, je compose avec vous le cocktail et le repas, livrés à votre salle ou à votre domicile.",
+  sections=[
+   ("Un repas en plusieurs temps", li(["Cocktail : amuse-bouches à 1,50 € la pièce, verrines à 2 €, planches apéro", "Repas : buffet froid (saumon en bellevue, rosbif, blanc de poulet rôti) ou plat chaud", "Fromages à 2,20 € et desserts à 3 € par personne"])),
+   ("Vos exigences alimentaires", "<p>Si votre fête suit des règles alimentaires précises, indiquez-les sur la demande de devis. Je vous dis ensuite ce que je peux ou ne peux pas faire pour votre événement, avant toute confirmation.</p>"),
+   ("Livraison et service", "<p>Je livre à Saint-Dizier et dans les communes alentour. Un service du buffet et un débarrassage peuvent être ajoutés en option.</p>")],
+  faq=[("Pour combien d'invités ?", "Les formules démarrent à 10 personnes, sans limite haute. Le configurateur donne une estimation en direct."),
+       ("Pouvez-vous respecter des règles alimentaires religieuses ?", "Indiquez-les sur la demande. Je vous réponds au cas par cas sur ce que je peux garantir."),
+       ("Le prix inclut-il le service ?", "Non, le service du buffet et le débarrassage sont des options ajoutées au devis.")]),
+
+ dict(slug="traiteur-confirmation-profession-de-foi-saint-dizier", nav="Confirmation et profession de foi", surtitre="Fêtes religieuses",
+  title="Traiteur confirmation et profession de foi à Saint-Dizier · Services des Lys",
+  desc="Traiteur pour confirmation, profession de foi et fête religieuse à Saint-Dizier : buffet, plats chauds, desserts, livrés ou servis sur place. Devis gratuit.",
+  h1="Traiteur confirmation et profession de foi à Saint-Dizier",
+  chapeau="Après la cérémonie, un repas de famille sans souci : je prépare et je livre, vous restez avec vos invités.",
+  sections=[
+   ("Des formules simples", li(["Buffet Élégance dès 17 € par personne (format M)", "Menu créole à 20 € par personne dès 10 personnes", "Plat chaud en remplacement des pièces froides : +5 € par personne sur le Buffet Élégance"])),
+   ("Un plat chaud de saison", "<p>Blanquette de veau, bœuf bourguignon, navarin d'agneau (de 11 € à 12 €) ou tartiflette (9 €) : des plats qui se partagent bien autour d'une grande table.</p>"),
+   ("Du dessert à la vaisselle", "<p>Desserts à 3 € par personne. Vaisselle jetable ou en location, installation du buffet et service sont des options à cocher sur la demande.</p>")],
+  faq=[("Quelle formule choisir pour 20 invités ?", "Le Buffet Élégance en format M revient à 340 € pour 20 personnes, soit 17 € par personne, hors frais de déplacement."),
+       ("Livrez-vous le dimanche ?", "Précisez la date sur la demande : je vérifie ma disponibilité et je vous réponds rapidement."),
+       ("Peut-on ajouter un gâteau ?", "Les desserts de la carte sont à 3 € par personne. Précisez vos envies sur la demande.")]),
+
+ dict(slug="traiteur-agneau-paques-saint-dizier", nav="Agneau de Pâques", surtitre="Fêtes de saison",
+  title="Traiteur agneau de Pâques à Saint-Dizier · Gigot et navarin · Services des Lys",
+  desc="Repas de Pâques à Saint-Dizier : gigot d'agneau en buffet froid à 8 €, navarin d'agneau à 12 € par personne, livrés. Devis gratuit en ligne.",
+  h1="Traiteur agneau de Pâques à Saint-Dizier",
+  chapeau="Pour le repas de Pâques, un plat d'agneau livré prêt à servir, avec les garnitures et le dessert.",
+  sections=[
+   ("L'agneau à la carte", li(["Navarin d'agneau : 12 € par personne, plat chaud", "Gigot d'agneau en buffet froid : 8 € les 150 g par personne"])),
+   ("Pour accompagner", "<p>Garnitures à 2 € les 150 g (gratin dauphinois, pommes de terre grenaille, purée), fromages à 2,20 € et desserts à 3 € par personne.</p>"),
+   ("Réserver tôt", "<p>Pâques est une période demandée. Indiquez votre date et votre nombre de convives sur le configurateur, je vérifie ma disponibilité et je vous recontacte.</p>")],
+  faq=[("Quelle quantité d'agneau par personne ?", "Le buffet froid est calculé sur 150 g par personne. Le navarin est un plat complet."),
+       ("Le gigot est-il livré chaud ?", "Le gigot d'agneau fait partie du buffet froid. Pour un plat chaud, choisissez le navarin d'agneau."),
+       ("Combien de temps à l'avance commander ?", "Le plus tôt possible. Je confirme dès que j'ai vérifié mon planning.")]),
+
+ dict(slug="traiteur-repas-obseques-saint-dizier", nav="Repas après obsèques", surtitre="Moments de deuil",
+  title="Traiteur repas après obsèques à Saint-Dizier · Services des Lys",
+  desc="Repas et collation après une cérémonie d'obsèques à Saint-Dizier et alentours : buffet froid, plats chauds, planches. Devis rapide.",
+  h1="Traiteur repas après obsèques à Saint-Dizier",
+  chapeau="Dans un moment difficile, je m'occupe du repas pour que la famille puisse rester ensemble. Je vous réponds rapidement.",
+  sections=[
+   ("Ce que je peux préparer", li(["Planches de charcuteries et fromages de 4 à 15 personnes, de 19,50 € à 49,50 €", "Buffet froid ou plat chaud à partir de 9 € par personne", "Café, boissons et vaisselle sur demande"])),
+   ("Une demande simple", "<p>Appelez le <a href=\"tel:+33683557740\">06 83 55 77 40</a> ou envoyez la demande en ligne avec la date, l'heure, le lieu et le nombre de personnes. Je vous rappelle pour fixer les détails.</p>"),
+   ("Livraison", "<p>Je livre à Saint-Dizier et dans les communes alentour, au lieu de votre choix. Les frais de déplacement figurent sur le devis.</p>")],
+  faq=[("Pouvez-vous livrer en urgence ?", "Je vérifie ma disponibilité dès votre appel. Plus tôt je suis prévenu, mieux c'est."),
+       ("Quel budget prévoir ?", "Une planche apéro dès 19,50 € pour 4 à 6 personnes, un plat chaud de 9 € à 12,50 € par personne."),
+       ("Faut-il un nombre minimum de personnes ?", "Pas pour les planches et les plats à la carte. Les formules démarrent à 10 personnes.")]),
+
+ dict(slug="traiteur-fete-privee-saint-dizier", nav="Pot de départ, retraite, divorce", surtitre="Fêtes privées",
+  title="Traiteur pot de départ, retraite et fête entre amis à Saint-Dizier · Services des Lys",
+  desc="Traiteur pour pot de départ, retraite, fête de divorce, crémaillère à Saint-Dizier et alentours : planches, amuse-bouches, plats chauds. Devis gratuit.",
+  h1="Traiteur pour fêtes privées et pots à Saint-Dizier",
+  chapeau="Pot de départ, retraite, crémaillère, fête de divorce ou simple envie de réunir vos proches : un repas livré, sans cuisine à gérer.",
+  sections=[
+   ("Pour une petite tablée", "<p>La planche apéro à 19,50 € sert de 4 à 6 personnes, celle à 34,50 € de 8 à 10 personnes. Les amuse-bouches sont à 1,50 € la pièce et les verrines à 2 €.</p>"),
+   ("Pour un grand repas", "<p>Le menu créole est à 20 € par personne et le Buffet Élégance démarre à 17 €, à partir de 10 personnes. Les plats chauds vont de 9 € à 12,50 €.</p>"),
+   ("Comment commander", "<p>Composez votre repas sur <a href=\"../commander/\">le configurateur</a>. Le prix s'ajuste en direct et la demande m'arrive par e-mail.</p>")],
+  faq=[("Livrez-vous le soir ou le week-end ?", "Indiquez la date et l'heure sur la demande, je vérifie ma disponibilité."),
+       ("Peut-on commander pour 8 personnes ?", "Oui, avec les planches apéro et les plats à la carte. Les formules démarrent à 10 personnes."),
+       ("Livrez-vous à domicile ?", "Oui, à Saint-Dizier et dans les communes alentour.")]),
+
+ dict(slug="traiteur-concert-festival-spectacle-saint-dizier", nav="Concert, festival, théâtre", surtitre="Événements culturels",
+  title="Traiteur concert, festival et théâtre à Saint-Dizier · Loges et équipes · Services des Lys",
+  desc="Traiteur pour concert, festival, pièce de théâtre et spectacle autour de Saint-Dizier : repas des artistes, des équipes et des bénévoles. Devis gratuit.",
+  h1="Traiteur concert, festival et théâtre à Saint-Dizier",
+  chapeau="Artistes, techniciens, bénévoles : un repas livré à l'heure, pour que votre équipe se concentre sur le spectacle.",
+  sections=[
+   ("Repas des loges et des équipes", li(["Plateaux-repas individuels, de 13,50 € à 18,50 €, livrés à Saint-Dizier dès 10 plateaux", "Buffet froid ou plats chauds pour les équipes, de 9 € à 12,50 € par personne", "Cocktail d'accueil : amuse-bouches à 1,50 € la pièce, verrines à 2 €"])),
+   ("Livraison à l'heure du plateau", "<p>Indiquez le lieu, l'heure d'arrivée des équipes et le nombre de personnes sur la demande de devis. Je prévois la livraison en conséquence.</p>"),
+   ("Avec ou sans service", "<p>Pour un cocktail ou un buffet partagé, un membre de l'équipe peut assurer le service sur place, en option.</p>")],
+  faq=[("Livrez-vous sur le lieu du spectacle ?", "Oui, à Saint-Dizier et dans les communes alentour. Les plateaux-repas livrés sont réservés à Saint-Dizier."),
+       ("Peut-on commander pour plusieurs jours ?", "Oui, précisez les dates et les effectifs de chaque repas dans la demande."),
+       ("Faites-vous des devis pour les associations organisatrices ?", "Oui, avec un devis détaillé selon votre nombre de convives.")]),
+
+ dict(slug="traiteur-repas-collaborateurs-saint-dizier", nav="Repas de collaborateurs", surtitre="Professionnels",
+  title="Traiteur repas de collaborateurs et fin d'année à Saint-Dizier · Services des Lys",
+  desc="Repas d'équipe, déjeuner de collaborateurs et repas de fin d'année en entreprise à Saint-Dizier : plateaux-repas, buffet, plats chauds. Devis gratuit.",
+  h1="Traiteur repas de collaborateurs à Saint-Dizier",
+  chapeau="Un déjeuner d'équipe, un repas de fin d'année ou un accueil de nouveaux collaborateurs : livré à votre entreprise, prêt à servir.",
+  sections=[
+   ("Plateaux-repas ou buffet", li(["Plateaux Confort (18,50 €), Essentiel (15,50 €) ou Express (13,50 €)", "Buffet Élégance dès 17 € par personne", "Plat chaud livré, de 9 € à 12,50 € par personne"]) + "<p>Les prix du configurateur sont affichés hors taxes pour les professionnels.</p>"),
+   ("Un repas qui fait plaisir", "<p>Pour une fin d'année, le menu créole à 20 € par personne change des repas habituels, avec accras, carri ou colombo et gâteau de patate douce.</p>"),
+   ("Devis pour votre entreprise", "<p>Indiquez l'effectif, la date et le lieu : je vous recontacte avec un devis.</p>")],
+  faq=[("Livrez-vous les plateaux-repas dans toute la Haute-Marne ?", "Les plateaux-repas livrés sont réservés aux entreprises de Saint-Dizier. Le buffet est livré dans les communes alentour."),
+       ("Établissez-vous une facture ?", "Oui, avec le devis et la facture détaillés pour votre comptabilité."),
+       ("À partir de combien de personnes ?", "À partir de 10 personnes pour les formules et les plateaux-repas.")]),
+
+ dict(slug="traiteur-avec-service-saint-dizier", nav="Traiteur avec service sur place", surtitre="Service",
+  title="Traiteur avec service sur place à Saint-Dizier · Personnel et vaisselle · Services des Lys",
+  desc="Traiteur avec service à Saint-Dizier : installation du buffet, personnel en salle, débarrassage, vaisselle et maintien au chaud. Devis gratuit en ligne.",
+  h1="Traiteur avec service sur place à Saint-Dizier",
+  chapeau="Vous voulez ne rien gérer le jour J : je prépare, j'installe et je sers, pour vos mariages, réceptions et événements d'entreprise.",
+  sections=[
+   ("Les options de service", li(["Installation du buffet", "Maintien au chaud des plats chauds", "Personnel de service, ou service et débarrassage", "Vaisselle jetable ou vaisselle en location", "Reprise du matériel après l'événement"])),
+   ("Des extras par mes partenaires", "<p>Vins et boissons, fleurs et décoration se commandent avec le repas, via mes partenaires.</p>"),
+   ("Le devis", "<p>Cochez les options qui vous intéressent sur <a href=\"../commander/\">le configurateur</a>. Le détail apparaît dans la demande et je vous rappelle pour affiner.</p>")],
+  faq=[("Le service est-il compris dans le prix ?", "Non, c'est une option ajoutée au devis."),
+       ("Servez-vous partout ?", "À Saint-Dizier et dans les communes alentour, avec des frais de déplacement selon la distance."),
+       ("Peut-on prendre seulement la livraison ?", "Oui, la livraison simple reste possible, sans service sur place.")]),
+]
+
 modele = open(os.path.join(RACINE, "traiteur-joinville", "index.html"), encoding="utf-8").read()
 
 def lien_prestations():
@@ -181,3 +314,11 @@ urls = ["/", "/carte/", "/commander/", "/menu-creole-saint-dizier/", "/buffet-re
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join("<url>\n<loc>%s%s</loc>\n<lastmod>%s</lastmod>\n</url>\n" % (SITE, u, AUJ) for u in urls) + "</urlset>\n"
 open(os.path.join(RACINE, "sitemap.xml"), "w", encoding="utf-8").write(sm)
 print(len(PAGES), "pages générées,", len(urls), "URL dans le sitemap")
+
+# llms.txt
+S = SITE + "/"
+base = [("Carte complète","carte/"),("Composer un buffet et demander un devis","commander/"),("Menu créole, 20 € par personne dès 10 personnes","menu-creole-saint-dizier/"),("Buffet de réception, Buffet Élégance dès 17 €","buffet-reception-saint-dizier/"),("Repas d'entreprise, plateaux-repas dès 13,50 €","repas-entreprise-saint-dizier/"),("Mariage","traiteur-mariage-saint-dizier/")]
+txt = "# Services des Lys\n\n> Traiteur créole et français basé à Saint-Dizier (Haute-Marne). Buffets, cocktails dînatoires, plats chauds, plateaux-repas et menu créole pour particuliers et professionnels. Livraison à Saint-Dizier, Joinville, Montier-en-Der, Bar-le-Duc, Vitry-le-François et Brienne-le-Château. Devis gratuit en ligne.\n\nContact : 06 83 55 77 40, 34 Grande Rue, 52100 Saint-Dizier. Prix TTC pour 2026.\n\n## Prestations et événements\n"
+txt += "".join("- [%s](%s%s)\n" % (a, S, b) for a, b in base) + "".join("- [%s](%s%s/)\n" % (p["h1"], S, p["slug"]) for p in PAGES)
+txt += "\n## Zones\n" + "".join("- [%s](%s%s/)\n" % (a, S, b) for a, b in [("Traiteur en Haute-Marne","traiteur-haute-marne"),("Joinville","traiteur-joinville"),("Montier-en-Der","traiteur-montier-en-der"),("Bar-le-Duc","traiteur-bar-le-duc"),("Vitry-le-François","traiteur-vitry-le-francois"),("Brienne-le-Château","traiteur-brienne-le-chateau")])
+open(os.path.join(RACINE, "llms.txt"), "w", encoding="utf-8").write(txt)
