@@ -47,7 +47,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .ouverture .lieu .ico{width:16px;height:16px;color:var(--or-texte)}
 
 /* Galerie */
-.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.galerie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
 .galerie figure{aspect-ratio:4/5;overflow:hidden;background:var(--ivoire-fonce)}
 .galerie img{width:100%;height:100%;object-fit:cover}
 
@@ -71,13 +71,13 @@ section{padding:3.6rem 0 0}
 .chapeau{color:var(--petrole-doux);max-width:42rem}
 
 /* Créole */
-.creole{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--filet);overflow:hidden}
+.creole{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff;border:1px solid var(--filet);overflow:hidden}
 .creole .visuel{position:relative;min-height:340px}
 .creole .visuel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .creole .menu{position:relative;padding:2.6rem 2.4rem;text-align:center}
 .creole .menu::before{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:360px;background:url(img/filigrane-jungle-terracotta.svg) no-repeat center/contain;opacity:.22;pointer-events:none}
 .creole .surtitre{color:var(--terracotta)}
-.creole h3{font-size:32px;margin-top:.3rem}
+.creole h2,.creole h3{font-size:32px;margin-top:.3rem}
 .creole .intro{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:20px;color:var(--petrole-doux);margin-top:.2rem}
 .creole dl{position:relative;margin:1.6rem auto 0;max-width:28rem}
 .creole dt{font-weight:500;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--terracotta);margin-top:1.1rem}
@@ -91,7 +91,7 @@ section{padding:3.6rem 0 0}
 /* Avis */
 .avis{background:var(--petrole);color:var(--ivoire);margin-top:3.6rem;padding:3.4rem 0}
 .avis .surtitre{color:var(--or);text-align:center}
-.avis .citations{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;margin-top:1.8rem}
+.avis .citations{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.4rem;margin-top:1.8rem}
 .avis blockquote{text-align:center;padding:0 1rem}
 .avis blockquote p{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(22px,4vw,28px);line-height:1.3}
 .avis blockquote p::before{content:"« "}
@@ -100,7 +100,7 @@ section{padding:3.6rem 0 0}
 .avis .lys{display:block;margin:0 auto 1rem;width:26px;height:26px;color:var(--or)}
 
 /* Formules */
-.formules{display:grid;grid-template-columns:repeat(2,1fr);gap:3rem 3.6rem}
+.formules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 3.6rem}
 .formule .photo{aspect-ratio:3/2;overflow:hidden;margin-bottom:1rem}
 .formule .photo img{width:100%;height:100%;object-fit:cover}
 .formule h3{font-size:26px}
@@ -111,7 +111,7 @@ section{padding:3.6rem 0 0}
 .formule .calibre{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:20px;color:var(--petrole);margin-right:.2rem}
 .prix{font-weight:500;color:var(--petrole);white-space:nowrap;margin-left:.25rem}
 /* Carte */
-.carte{display:grid;grid-template-columns:repeat(2,1fr);gap:0 3.5rem}
+.carte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3.5rem}
 .rubrique{border-bottom:1px solid var(--filet)}
 .rubrique summary{display:flex;align-items:baseline;gap:.8rem;padding:1rem 0;min-height:58px;cursor:pointer;list-style:none}
 .rubrique summary::-webkit-details-marker{display:none}
@@ -128,7 +128,7 @@ section{padding:3.6rem 0 0}
 .liste{columns:2;column-gap:2rem;list-style:none}
 .liste li{padding:.28rem 0;break-inside:avoid}
 .rubrique .chapeau{margin-bottom:.8rem;font-size:14px}
-.cocktail-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1.6rem}
+.cocktail-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-bottom:1.6rem}
 .cocktail-photos img{width:100%;aspect-ratio:3/2;object-fit:cover}
 
 /* Conditions */
@@ -151,7 +151,7 @@ legend{font-weight:500;font-size:12px;letter-spacing:.3em;text-transform:upperca
 .choix span{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border:1px solid rgba(207,169,96,.5);border-radius:999px;font-size:15px;cursor:pointer;transition:background .15s,color .15s;user-select:none}
 .choix span:hover{border-color:var(--or)}
 .choix input:checked+span{background:var(--or);border-color:var(--or);color:var(--petrole)}
-.champs{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.champs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.9rem}
 .champ{display:grid;gap:.35rem}
 .champ label{font-size:14px;color:#C9D3D2}
 .champ input,.champ textarea{width:100%;min-height:48px;padding:.7rem .9rem;border-radius:6px;border:1px solid rgba(207,169,96,.4);background:#164850;color:var(--ivoire);font:inherit;font-size:16px}
@@ -182,14 +182,14 @@ footer .legal a{color:var(--petrole-doux)}
 .action-mobile{display:none}
 
 @media (max-width:900px){
-  .formules{grid-template-columns:1fr;gap:2.6rem}
-  .carte{grid-template-columns:1fr}
-  .creole{grid-template-columns:1fr}
+  .formules{grid-template-columns:minmax(0,1fr);gap:2.6rem}
+  .carte{grid-template-columns:minmax(0,1fr)}
+  .creole{grid-template-columns:minmax(0,1fr)}
   .creole .visuel{min-height:0;aspect-ratio:3/2}
   .galerie{grid-template-columns:repeat(3,46%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .galerie::-webkit-scrollbar{display:none}
   .galerie figure{scroll-snap-align:start}
-  .avis .citations{grid-template-columns:1fr}
+  .avis .citations{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
   body{padding-bottom:72px}
@@ -202,8 +202,8 @@ footer .legal a{color:var(--petrole-doux)}
   .barre nav a{padding:0 .55rem;font-size:13px}
   .creole .menu{padding:2rem 1.2rem}
   .liste{columns:1}
-  .cocktail-photos{grid-template-columns:repeat(3,1fr)}
-  .champs{grid-template-columns:1fr}
+  .cocktail-photos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .champs{grid-template-columns:minmax(0,1fr)}
   .formulaire .bouton-or{max-width:none}
   .action-mobile{display:flex;align-items:center;justify-content:space-between;gap:.6rem;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.55rem 1rem calc(.55rem + env(safe-area-inset-bottom));background:rgba(247,244,235,.97);border-top:1px solid var(--filet);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
   .action-mobile .bouton{flex:1;min-height:46px}
@@ -221,3 +221,5 @@ footer .legal a{color:var(--petrole-doux)}
 .barre nav a[aria-current=page]{border-bottom-color:var(--or)}
 
 .devis-bloc .bouton-or{background:var(--or);color:var(--petrole);min-height:52px;padding:0 2rem}
+
+.photo-page{margin:1.6rem 0}.photo-page img{width:100%;height:auto;max-height:380px;object-fit:cover;border-radius:6px}
