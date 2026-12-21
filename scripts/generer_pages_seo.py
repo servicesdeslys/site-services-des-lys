@@ -8,7 +8,7 @@ AUJ = datetime.date.today().isoformat()
 MENTION = "Prix toutes taxes comprises, valables pour 2026."
 CTA = '<p>Composez votre devis sur <a href="../commander/">le configurateur</a> ou appelez le <a href="tel:+33683557740">06 83 55 77 40</a>. Je vérifie ma disponibilité et je vous recontacte rapidement.</p>'
 
-def li(items): return '<ul class="offre">' + "".join('<li><svg class="ico" viewBox="0 0 24 24"><use href="#i-lys"/></svg> ' + i + "</li>" for i in items) + "</ul>"
+def li(items): return '<ul class="offre">' + "".join('<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lys"/></svg> ' + i + "</li>" for i in items) + "</ul>"
 
 PAGES = [
  dict(slug="traiteur-anniversaire-saint-dizier", nav="Anniversaire et repas de famille", surtitre="Particuliers",
