@@ -35,7 +35,7 @@ T = {  # chemin -> (title, description)
  "traiteur-vitry-le-francois": ("Traiteur à Vitry-le-François · Services des Lys", None),
 }
 DESC = json.load(open("scripts/seo_descriptions.json")) if os.path.exists("scripts/seo_descriptions.json") else {}
-PHOTO = {"buffet": ("buffet-recadre.jpg", 1200, 505, "Buffet dressé sur planches en bois, préparé par Services des Lys, traiteur à {l}"),
+PHOTO = {"buffet": ("buffet-recadre.jpg", 1200, 505, "Planche de mini-sandwichs et amuse-bouches sur plateau en bois, préparés par Services des Lys, traiteur à {l}"),
          "cocktail": ("planche-blinis.jpg", 1200, 847, "Planche d'amuse-bouches préparée par Services des Lys, traiteur à {l}"),
          "creole": ("samoussas.jpg", 1040, 1100, "Samoussas maison de Services des Lys, traiteur créole à {l}")}
 KIND = {"cocktail-dinatoire-saint-dizier":"cocktail","traiteur-inauguration-saint-dizier":"cocktail","traiteur-evg-evjf-saint-dizier":"cocktail",
