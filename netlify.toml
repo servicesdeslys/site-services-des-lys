@@ -1,12 +1,25 @@
 [build]
   publish = "public"
 
-# À activer seulement quand www.servicesdeslys.fr répond en HTTPS :
+# Redirections 301 : une seule adresse officielle, https://servicesdeslys.fr
+[[redirects]]
+  from = "https://servicesdeslys-carte.netlify.app/*"
+  to = "https://servicesdeslys.fr/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.servicesdeslys.fr/*"
+  to = "https://servicesdeslys.fr/:splat"
+  status = 301
+  force = true
+
+# Règle à suivre : chaque page renommée ou supprimée reçoit ici sa 301
+# vers la page la plus proche, par exemple :
 # [[redirects]]
-#   from = "https://servicesdeslys-carte.netlify.app/*"
-#   to = "https://www.servicesdeslys.fr/:splat"
+#   from = "/ancienne-page/"
+#   to = "/nouvelle-page/"
 #   status = 301
-#   force = true
 
 [[headers]]
   for = "/*"

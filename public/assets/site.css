@@ -221,3 +221,5 @@ footer .legal a{color:var(--petrole-doux)}
 .barre nav a[aria-current=page]{border-bottom-color:var(--or)}
 
 .devis-bloc .bouton-or{background:var(--or);color:var(--petrole);min-height:52px;padding:0 2rem}
+
+.photo-page{margin:1.6rem 0}.photo-page img{width:100%;height:auto;max-height:380px;object-fit:cover;border-radius:6px}
